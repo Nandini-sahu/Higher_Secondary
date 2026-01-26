@@ -1,0 +1,1469 @@
+﻿<style>
+    #new{
+        height:220px;
+    }
+
+    #new-1{
+        height: 220px;
+    }
+    #new-2{
+        height: 220px;
+    }
+
+    .slider-bg {
+        min-height: 100vh !important;
+        background-position: center bottom;
+        background-size: cover;
+        position: relative;
+        z-index: 1;
+    }
+
+    .gallery-image::before {
+        content: "+";
+        display: none;
+    }
+
+    .notice2 {
+        background: linear-gradient(90deg, #1e3a8a, #4caf50);
+        color: #fff;
+        font-size: 1.2rem;
+        font-weight: bold;
+        padding: 12px 20px;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+        overflow: hidden;
+        margin: 0px auto;
+        max-width: 1500px;
+        position: relative;
+        height: 40px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+
+
+
+    .scroll-text {
+        position: absolute;
+        white-space: nowrap;
+        will-change: transform;
+        animation: scroll-left 0s linear infinite;
+    }
+
+
+    @@keyframes scroll-left {
+        from {
+            transform: translateX(100%);
+        }
+
+        to {
+            transform: translateX(-100%);
+        }
+    }
+    /* Grid Layout */
+    .mcb-wrap-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    /* Card Styling */
+    .column_icon_box {
+        background: #dcedc8;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        flex: 1 1 calc(33.333% - 30px); /* 3 per row */
+        max-width: calc(33.333% - 30px);
+        padding: 20px;
+        box-sizing: border-box;
+        transition: transform 0.3s ease;
+    }
+
+        .column_icon_box:hover {
+            transform: translateY(-5px);
+        }
+
+    /* Tablet (2 per row) */
+    @@media (max-width: 1024px) {
+        .column_icon_box
+
+    {
+        flex: 1 1 calc(50% - 30px);
+        max-width: calc(50% - 30px);
+    }
+
+    }
+
+    /* Mobile (1 per row) */
+    @@media (max-width: 768px) {
+        .column_icon_box
+
+    {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    .section_wrapper h2 {
+        font-size: 1.5rem;
+    }
+
+    .desc_wrapper h3 {
+        font-size: 1.1rem;
+    }
+
+    }
+
+    .s-slider-content p {
+        font-size: 16px;
+        color: #06070B;
+        line-height: 23px;
+        margin: auto;
+        padding-right: 50px;
+    }
+
+    .s-about-content h2 {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .about-title h5 {
+        font-size: 33px;
+        margin-bottom: 10px;
+    }
+
+    .s-about-content .txt-clr {
+        text-align: justify;
+        color: #004C3F;
+        font-size: 15px;
+        line-height: 28px;
+    }
+    .mt-80 {
+        margin-top: 250px;
+    }
+
+    .section-title {
+        text-align: center;
+    }
+
+        .section-title h5 {
+            color: #3f51b5;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        /* Container Styling */
+.icon_box {
+    background-color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.icon_box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    background-color: #f9f9f9;
+}
+
+/* Image Zoom on Hover */
+.image_wrapper img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.4s ease;
+    border-radius: 12px 12px 0 0;
+}
+
+.icon_box:hover .image_wrapper img {
+    transform: scale(1.05);
+}
+
+/* Text Styling */
+.desc_wrapper {
+    padding: 20px;
+}
+
+.desc_wrapper h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    transition: color 0.3s ease;
+}
+
+.desc_wrapper h3 span {
+    color: #3F51B5;
+    font-weight: bold;
+}
+
+.icon_box:hover h3 {
+    color: #0056b3;
+}
+
+.desc_wrapper p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
+}
+ 
+    .mcb-wrap-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    /* Slider */
+    /* .gallery-slider {
+        overflow: hidden;
+        width: 100%;
+        position: relative;
+    }
+
+    .gallery-track {
+        display: flex;
+        animation: scroll-left 10s linear infinite;
+    }
+
+    .gallery-item {
+        flex: 0 0 25%; 
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+            .gallery-item img:hover {
+                transform: scale(1.05);
+            }
+
+    
+    @@keyframes scroll-left {
+        0%{
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-120%);
+    }
+
+    
+    .lightbox {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        padding-top: 80px;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.8);
+        text-align: center;
+    }
+
+    .lightbox-content {
+        max-width: 90%;
+        max-height: 80vh;
+        border-radius: 10px;
+        box-shadow: 0 0 20px #000;
+    }
+
+    .lightbox .close {
+        position: absolute;
+        top: 30px;
+        right: 50px;
+        color: #fff;
+        font-size: 40px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    
+    @@media (max-width: 992px) { 
+        .gallery-item
+
+    {
+        flex: 0 0 33.33%;
+    }
+    
+    }
+
+    @@media (max-width: 768px) {
+        .gallery-item
+
+    {
+        flex: 0 0 50%;
+    }
+    
+    }
+
+    @@media (max-width: 480px) { 
+        .gallery-item
+
+    {
+        flex: 0 0 100%;
+    }
+    
+    } */
+
+    /* Gallery Section Styles */
+    .gallery {
+        width: 100%;
+        overflow: hidden;
+        background-color: #f0f0f0;
+        padding: 60px 0 20px 0; /* Adjusted padding for title */
+        position: relative;
+    }
+
+    .gallery-title {
+        position: absolute;
+        top: 7px;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        font-size: 28px;
+        font-weight: bold;
+        color: #3f51b5;
+        margin: 0;
+        z-index: 3;
+        letter-spacing: 1px;
+    }
+
+    .gallery-content {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 0;
+        animation: scroll-mobile 40s linear infinite;
+        gap:20px;
+    }
+
+        .gallery-content img {
+            flex: 0 0 auto;
+            height: auto;
+            object-fit: cover;
+            margin: 0;
+            padding: 0;
+            cursor: pointer;
+            width: 50vw;
+        }
+
+    @@keyframes scroll-mobile {
+        0%
+
+    {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(calc(-50vw * 11));
+    }
+
+    }
+
+    /* Tablet (577px - 768px) */
+    @@media (min-width: 577px) {
+        .gallery-content img
+
+    {
+        width: 33.33vw;
+    }
+
+    .gallery-title {
+        font-size: 2.5rem;
+    }
+    @@keyframes scroll-tablet {
+        0%
+
+    {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(calc(-33.33vw * 11));
+    }
+
+    }
+
+    .gallery-content {
+        animation: scroll-tablet 40s linear infinite;
+    }
+
+    }
+
+    /* Laptop (769px - 1200px) */
+    @@media (min-width: 769px) {
+        .gallery-content img
+
+    {
+        width: 25vw;
+    }
+
+    .gallery-title {
+        font-size: 3rem;
+    }
+    @@keyframes scroll-laptop {
+        0%
+
+    {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(calc(-25vw * 11));
+    }
+
+    }
+
+    .gallery-content {
+        animation: scroll-laptop 40s linear infinite;
+    }
+
+    }
+
+    /* Desktop (>1200px) */
+    @@media (min-width: 1201px) {
+        .gallery-content img
+
+    {
+        width: 20vw;
+    }
+
+    .gallery-title {
+        font-size: 28px;
+    }
+    @@keyframes scroll-desktop {
+        0%
+
+    {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(calc(-20vw * 11));
+    }
+
+    }
+
+    .gallery-content {
+        animation: scroll-desktop 40s linear infinite;
+        gap:20px;
+    }
+
+    }
+
+    .gallery-content:hover {
+        animation-play-state: paused;
+    }
+
+    /* Modal Styles for Zoomed Image */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.8);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .modal img {
+            max-width: 90%;
+            max-height: 80%;
+            object-fit: contain;
+        }
+
+        .modal .cancel-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+    /* Responsive modal and title for smaller screens */
+    @@media (max-width: 576px) {
+        .modal img
+
+    {
+        max-width: 95%;
+        max-height: 70%;
+    }
+
+    .modal .cancel-btn {
+        top: 10px;
+        right: 10px;
+        width: 30px;
+        height: 30px;
+        font-size: 18px;
+    }
+
+    .gallery-title {
+        font-size: 1.5rem;
+        top: 10px;
+    }
+
+    .gallery {
+        padding: 50px 0 20px 0;
+    }
+
+    }
+
+    
+    /* Notice Board Wrapper */
+    .notice-board {
+        display: flex;
+        align-items: center;
+        background: #004c3f; /* Very dark cyan */
+        padding: 10px 15px;
+        overflow: hidden;
+        white-space: nowrap;
+        font-weight: 600;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Title */
+    .notice-title {
+        margin-right: 15px;
+        font-weight: bold;
+        color: #ffffff;
+        flex-shrink: 0;
+    }
+
+    /* Scrolling Container */
+    .notice-container {
+        overflow: hidden;
+        flex: 1;
+        position: relative;
+    }
+
+    /* Notice Track (scrolling text) */
+    .notice-track {
+        display: inline-block;
+        white-space: nowrap;
+        animation: scroll-left 15s linear infinite;
+    }
+
+    /* Pause scrolling on hover */
+    .notice-container:hover .notice-track {
+        animation-play-state: paused;
+    }
+
+    .notice-track span {
+        margin-right: 50px;
+        color: #f8dc95;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+    }
+
+        /* Change color on hover */
+        .notice-track span:hover {
+            color: #6dd89f; /* change text color on hover */
+            cursor: pointer;
+        }
+
+    /* Animation */
+    @@keyframes scroll-left {
+        0% {
+            transform: translateX(100%);
+        }
+
+        100% {
+            transform: translateX(-100%);
+        }
+    }
+
+    /* Responsive Adjustments */
+    @@media (max-width: 1200px) {
+        .notice-track span {
+            font-size: 0.95rem;
+        }
+    }
+
+    @@media (max-width: 992px) {
+        .notice-track span {
+            font-size: 0.9rem;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .notice-board {
+            flex-direction: row;
+            align-items: flex-start;
+        }
+
+        .notice-title {
+            margin-bottom: 8px;
+        }
+
+        .notice-track span {
+            font-size: 0.85rem;
+        }
+
+        
+    }
+
+    @@media (max-width: 400px) {
+        .slider-bg {
+            width: 420px !important;
+        }
+    }
+    @@media (min-width: 401px) and (max-width: 430px) {
+        .slider-bg {
+            width: 465px !important;
+        }
+    }
+    @@media (max-width: 576px) {
+        .notice-track span {
+            font-size: 0.8rem;
+        }
+
+       
+    }
+    
+   </style>
+   
+ 
+ <!-- main-area -->
+    <main>
+    <!-- slider-area -->
+    <section id="home" class="slider-area fix p-relative">
+
+        <div id="parallax" class="slider-active" style="background: #141b22;">
+            <div class="single-slider slider-bg" style="background-image: url('../../img/chatgpt image.png'); background-size: cover;background-position: center bottom;">
+                @* <div class="slider-shape ss-one layer" data-depth="0.30"><img src="img/slider/slider_shape01.png" alt="shape"></div> *@
+                <div class="container">
+                    <div class="row">
+
+                        <div class="col-lg-7 col-md-7">
+                            <div class="slider-content s-slider-content mt-80">
+                                 @* <h2 data-animation="fadeInUp" data-delay=".4s"> KHSS Empowering Futures, One Strategy at a Time
+                                </h2>  *@
+                                @* <p data-animation="fadeInUp" data-delay=".6s">“Learning is not attained by chance, it must be sought for with ardour and attended to with diligence.”</p> *@
+
+                                <div class="slider-btn mt-50">
+                                    @* <a href="#" class="btn ss-btn mr-15" data-animation="fadeInLeft" data-delay=".4s">Read More </a> *@
+                                    <div class="h-call-box wow fadeInUp animated" data-animation="fadeInUp" data-delay=".4s">
+                                        @* <div class="icon">
+                                            <img src="img/slider/phone-call-01.png" alt="shape">
+                                        </div> *@
+                                        @* <div class="text">
+                                            Need help?
+                                            <strong><a href="tel:+917052101786">(319) 555-0115</a></strong>
+                                        </div> *@
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-lg-5 col-md-5 p-relative">
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+    </section>
+    <!-- slider-area-end -->
+ @* <!-- feature-area -->
+<section class="service-details-two p-relative">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-4 col-md-12 col-sm-12">
+                <div class="services-box07">
+                     <div class="sr-contner">
+                        <div class="icon">
+                            <div class="img"><img src="img/icon/sve-icon4.png" alt="icon01"></div>
+                            <h5><a href="about.html">LearnSphere</a></h5>
+                        </div>
+                        <div class="text">
+                            <p>where learning meets innovation</p>
+                            <a href="about.html">Read More <i class="fal fa-long-arrow-right"></i></a>
+                        </div> 
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-12 col-sm-12">
+                <div class="services-box07">
+                    <div class="sr-contner">
+                        <div class="icon">
+                            <div class="img"><img src="img/icon/sve-icon5.png" alt="icon01"></div>
+                            <h5><a href="about.html">Knowledge Hub</a></h5>
+                        </div>
+                        <div class="text">
+                            <p>We have been operating for over a decade providing top-notch  our clients an building a strong track record in the industry</p>
+                            <a href="about.html">Read More <i class="fal fa-long-arrow-right"></i></a>
+                        </div>
+                    </div> 
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-12 col-sm-12">
+                <div class="services-box07">
+                     <div class="sr-contner">
+                        <div class="icon">
+                            <div class="img"><img src="img/icon/sve-icon6.png" alt="icon01"></div>
+                            <h5><a href="about.html">Intelli Learn</a></h5>
+                        </div>
+                        <div class="text">
+                            <p>We have been operating for over a decade providing top-notch  our clients an building a strong track record in the industry</p>
+                            <a href="about.html">Read More <i class="fal fa-long-arrow-right"></i></a>
+                        </div>
+                    </div> 
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- feature-area-end --> *@
+
+
+    <!-- Notice Section -->
+    <section class="notice-board">
+        <div class="notice-title">📢 Notices:</div>
+        <div class="notice-container">
+            <div class="notice-track">
+                <span>Admission Open for 2025-26</span>
+                <span>Annual Sports Meet on Nov 10</span>
+                <span>Holiday on Oct 2 (Gandhi Jayanti)</span>
+                <span>New Computer Lab Inauguration on Oct 15</span>
+            </div>
+        </div>
+    </section>
+
+
+<!-- about-area -->
+<section class="about-area about-p pt-30 pb-30 p-relative fix">
+    <div class="container">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <div class="about-content s-about-content pl-15 wow fadeInRight  animated" data-animation="fadeInRight" data-delay=".4s">
+                    <div class="about-title second-title pb-25">
+                        <h5>About</h5>
+                            <h2 style ="color:#181615;font-size:20px"> 
+                                A Few Words About the Higher Secondary School
+                                </h2>
+                    </div>
+                    <p class="txt-clr">Kalinga Higher Secondary School (KHSS), Jajpur, has been a trusted name in education
+                        for over a decade, dedicated to nurturing young minds and shaping future leaders. Established with 
+                        the vision of delivering academic excellence blended with values and holistic development, KHSS stands 
+                        as one of the leading higher secondary institutions in the region.
+                        We offer a dynamic curriculum aligned with national standards, supported by experienced educators, modern
+                        facilities, and a student-centered approach. From science labs to cultural programs, every aspect of our 
+                        school is designed to foster curiosity, creativity, and character.
+                        At Kalinga, we believe in shaping not just scholars, but responsible citizens and compassionate leaders.
+                        Our values — integrity, respect, and lifelong learning — guide every step of our journey.
+
+                    </p>
+                    <div class="about-content3 mt-30 mb-30">
+                        @* <div class="row">
+                            <div class="col-md-6">
+                                <ul class="green">
+                                    <li>9 Product Market Fit Mistakes </li>
+                                    <li>100 Product Management tip</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="green">
+                                    <li>How to Get Any Startup Idea </li>
+                                    <li>3 Ways to Improve Your Conver</li>
+                                </ul>
+                            </div>
+                        </div> *@
+                    </div>
+                    <div class="slider-btn mt-20">
+                       @*  <a href="/Home/About/" class="btn ss-btn smoth-scroll mr-15">Read More </a> *@
+                        @* <div class="award-btn"><div class="img"><img src="img/icon/award-btn-icon.png" alt="icon01"></div> 20+ Winning award</div> *@
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <div class="s-about-img p-relative  wow fadeInLeft animated" data-animation="fadeInLeft" data-delay=".4s">
+                    <img src="~/img/features/Hostel (1).png" alt="img">
+                   @*  <div class="about-text second-about text-left">
+                        <div class="box-text">
+                             <div class="icon"> <img src="~/img/features/hq720 (1).png" alt="img">   </div>
+                            <div class="text">
+                                <span>1.5k+</span>
+                                Awards Winner
+                            </div>
+                        </div>
+                        <p>Lorem Ipsum is simply dummy text of the printing</p>
+                        <div></div>  *@
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    
+</section>
+<!-- about-area-end -->
+<!-- service-area -->
+    <section class="services-area p-relative pt-50 pb-25" style="background-image: url('../../img/bg/teacher-b_ei1owb (1).png');
+background-size: cover;background-position: center bottom;">
+    <div class="container">
+        <div class="row justify-content-center align-items-center mb-120">
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <div class="img"><img src="~/img/bg/36 (1).png" alt="icon01"></div>
+            </div>
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <div class="section-title">
+                        <h5>
+                            Institutional Values
+                        </h5>
+                    <h2>Education is passport to a successful career</h2>
+                        <p>KHSS upholds institutional values rooted in integrity, inclusivity, and academic excellence.
+                            We foster respect, responsibility, and resilience across all learning environments.
+                            Through ethical leadership, collaborative spirit, and a commitment to holistic growth,
+                            we empower students to thrive as compassionate citizens and lifelong learners in a diverse, 
+                            evolving society.</p>>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12">
+                <div class="services-box text-center mb-60">
+                    <div class="sr-contner">
+                        <div class="icon">
+                            <div class="img"><img src="~/img/icon/sve-icon7.png" alt="icon01"></div>
+                        </div>
+                        <div class="text">
+                             <h3><a href="#">Science</a></h3>
+                                <p>
+                                    Our curriculum integrates life sciences, physics, chemistry, and environmental
+                                    studies—empowering students with research skills.   </p>
+                            @* <a href="about.html">Read More <i class="fal fa-long-arrow-right"></i></a> *@
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12">
+                <div class="services-box text-center mb-60">
+                    <div class="sr-contner">
+                        <div class="icon">
+                            <div class="img"><img src="~/img/icon/sve-icon8.png" alt="icon01"></div>
+                        </div>
+                        <div class="text">
+                             <h3><a href="#">Arts</a></h3>
+                                <p>
+                                    Creative excellence, and cultural insight. Through literature, history, philosophy,
+                                    and fine arts, students develop critical thinking,   </p>
+                            @* <a href="about.html">Read More <i class="fal fa-long-arrow-right"></i></a> *@
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12">
+                <div class="services-box text-center mb-60">
+                    <div class="sr-contner">
+                        <div class="icon">
+                            <div class="img"><img src="~/img/icon/sve-icon9.png" alt="icon01"></div>
+                        </div>
+                        <div class="text">
+                            <h3><a href="#">Commerce</a></h3>
+                                <p>
+                                    Cultivates financial literacy, entrepreneurial mindset, and strategic acumen.
+                                    Through accounting, economics, business studies.
+                                </p>
+                           @*  <a href="about.html">Read More <i class="fal fa-long-arrow-right"></i></a> *@
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12">
+                <div class="services-box text-center mb-60">
+                    <div class="sr-contner">
+                        <div class="icon">
+                            <div class="img"><img src="~/img/icon/sve-icon10.png" alt="icon01"></div>
+                        </div>
+                        <div class="text">
+                            <h3><a href="#"> Society Education</a></h3>
+                                <p>
+                                    Political Science Honours fosters critical analysis, civic awareness, and leadership.
+                                    Through governance, constitutional studies. </p>
+                            @* <a href="about.html">Read More <i class="fal fa-long-arrow-right"></i></a> *@
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- service-details2-area-end -->
+@* <!-- why-choose -->
+<section class="choose-area about-p pt-120 pb-120 p-relative fix" style="background-image: url(img/bg/choose-bg2.png); background-size: cover; background-repeat: no-repeat;">
+    <div class="container">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-lg-5 col-md-12 col-sm-12">
+                <div class="choose-quick-link wow fadeInRight animated" data-animation="fadeInRight" data-delay=".4s">
+                    <div class="section-title">
+                        <h2>Quick Links</h2>
+                        <p>Education is a vital aspect of human developm providingthem a preparing them for future careers individuals</p>
+                    </div>
+                    <ul>
+                        <li><a href="#">Chieve Excellence Through Education <i class="fa-regular fa-link"></i></a></li>
+                        <li><a href="#">Expanding Horizons, Changing Lives <i class="fa-regular fa-link"></i></a></li>
+                        <li><a href="#">Building a Stronger Society Through Education <i class="fa-regular fa-link"></i></a></li>
+                        <li><a href="#">Education for All Forever and Always <i class="fa-regular fa-link"></i></a></li>
+                        <li><a href="#">Lifelong Learning Through Education <i class="fa-regular fa-link"></i></a></li>
+                        <li><a href="#">The Key to Success <i class="fa-regular fa-link"></i></a></li>
+                    </ul>
+                </div>
+
+            </div>
+            <div class="col-lg-7 col-md-12 col-sm-12">
+                <div class="quick-img p-relative wow fadeInLeft animated" data-animation="fadeInLeft" data-delay=".4s">
+                    <img src="img/features/qucik-img.png" alt="img">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!--  why-choose-end --> *@
+@* <!-- video-area -->
+<div class="cta-area cta-bg pt-160 pb-160" style="background-image:url(img/bg/cta_bg.png)">
+    <div class="container">
+        <div class="row justify-content-center  align-items-center">
+
+            <div class="col-lg-12 text-center">
+
+                <div class="s-video-content mt-150 mb-150">
+                    <a href="https://www.youtube.com/watch?v=gyGsPlt06bo" class="popup-video mb-50"><img src="img/bg/play-button.png" alt="circle_right"></a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- video-area-end --> *@
+@* <!-- newslater-area -->
+<section class="newslater-area pt-120 pb-70">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-xl-8 col-lg-12">
+                <img src="img/bg/newslater-img.png" alt="img">
+            </div>
+            <div class="col-xl-4 col-lg-12">
+                <div class="newslater-box">
+                    <div class="section-title">
+                        <div class="text">
+                            <h2>Knowledge Plus</h2>
+                            <p>There are many variation of passages of Lorem Ip available, but the majority have suffered alteration dummy</p>
+                        </div>
+
+                    </div>
+                    <form name="ajax-form" id="contact-form4" action="#" method="post" class="contact-form newslater">
+                        <div class="form-group p-relative">
+                            <input class="form-control" id="email2" name="email" type="email" placeholder="Email Address..." value="" required="">
+                            <button type="submit" class="btn btn-custom" id="send2">Subscribe Now</button>
+                        </div>
+                        <!-- /Form-email -->
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- newslater-aread-end --> *@
+
+@* <!-- Benefits-area -->
+<section class="benefits-area after-none contact-bg pt-40 pb-90 p-relative fix" style="background: #FBF7ED; ">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5 col-md-12 order-1">
+                <img src="~/img/bg/KALINGA (1).png" alt="img" data-aos="fade-right" data-aos-duration="1000">
+            </div>
+            <div class="col-lg-7 col-md-12 order-2">
+
+                <div class="tab-content" id="myTabContent" data-aos="fade-up" data-aos-duration="1600">
+                    <ul class="nav nav-tabs" data-aos="fade-up" data-aos-duration="1400">
+                        <li>
+                            <span class="active" id="home-tab" data-bs-toggle="tab" data-bs-target="#voverview">Benefits</span>
+                        </li>
+                        <li>
+                            <span id="profile-tab" data-bs-toggle="tab" data-bs-target="#degre">Spirituality </span>
+                        </li>
+                        <li>
+                            <span id="contact-tab" data-bs-toggle="tab" data-bs-target="#vgallery">SkillMaster</span>
+                        </li>
+                        <li>
+                            <span id="sdev-tab" data-bs-toggle="tab" data-bs-target="#sdev">Self Development</span>
+                        </li>
+                    </ul>
+                    <div class="tab-pane fade show active" id="voverview" role="tabpanel">
+                        <div class="benefits-text">
+                            <h2>Achieve Excellence Through a the Education</h2>
+                                <p>Kalinga Higher Secondary School (KHSS), Jajpur, offers a transformative educational experience rooted in inclusive growth and holistic development.</p>
+                                <p>Founded in 2017, KHSS provides a structured +2 Science Residential program supported by modern infrastructure, experienced faculty, and interactive learning methods. The school emphasizes academic excellence alongside value-based education, fostering critical thinking, creativity, and personal growth. With well-equipped laboratories, a resourceful library, and a safe residential campus, KHSS ensures students thrive both intellectually and emotionally. </p>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="degre" role="tabpanel">
+                        <div class="benefits-text">
+                            <h2>Spirituality Excellence Through a the Education</h2>
+                                <p>At Kalinga Higher Secondary School (KHSS), spirituality is woven into the fabric of education. The school nurtures not only intellectual growth but also inner awareness, encouraging students to lead lives rooted in values, compassion, and clarity. Daily reflections, value-based teachings, and a peaceful campus environment foster mindfulness and ethical thinking.</p>
+                                <p> KHSS believes that true education awakens both the mind and the spirit, guiding students toward purposeful living. Through inclusive growth and holistic development, the school inspires learners to become not just successful individuals, but responsible and enlightened citizens who contribute meaningfully to society.</p>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="vgallery" role="tabpanel">
+                        <div class="benefits-text">
+                            <h2>SkillMaster Through a the Education</h2>
+                                <p>At Kalinga Higher Secondary School (KHSS), Jajpur, the Skillmaster initiative empowers students with practical abilities and future-ready competencies. Beyond academics, KHSS nurtures talents in communication, leadership, digital literacy, and scientific inquiry.</p>
+                                <p>Through workshops, hands-on projects, and guided mentorship, students develop critical thinking, creativity, and collaboration skills. The program encourages self-expression, innovation, and ethical decision-making—preparing learners for both higher education and real-world challenges. With a focus on holistic development, Skillmaster ensures that every student becomes confident, capable, and career-conscious, ready to thrive in a dynamic world while staying rooted in values and purpose.</p>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="sdev" role="tabpanel">
+                        <div class="benefits-text">
+                            <h2>Self Development Excellence Through a the Education</h2>
+                                <p>At Kalinga Higher Secondary School (KHSS), Jajpur, self-development is a core pillar of student growth. The school fosters confidence, discipline, and emotional intelligence through a balanced blend of academics, values, and personal reflection.</p>
+                                <p>Students are encouraged to set goals, embrace challenges, and cultivate resilience. Through leadership activities, communication training, and mentorship, KHSS empowers learners to discover their strengths and refine their character. The nurturing environment promotes self-awareness and ethical decision-making, helping students evolve into responsible individuals. KHSS believes that true education shapes both the mind and the spirit, preparing students for life with clarity, courage, and compassion.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+<!-- Benefits-area-end --> *@
+    <section id="blog" class="blog-area p-relative fix pt-20 pb-0">
+        <div class="container">
+            <div class="row justify-content-center align-items-center">
+                <div class="col-lg-8">
+                    <div class="section-title center-align mb-50 text-center wow fadeInDown animated"
+                         data-animation="fadeInDown" data-delay=".4s">
+                        @*  <h5>Facilities</h5> *@
+                        <h2>Our <span>Facilities</span></h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Facilities Grid -->
+            <div class="row mcb-wrap-inner">
+
+                <!-- Smart Classroom -->
+                <div class="col-lg-4 col-md-6 column_icon_box mb-30">
+                    <div class="icon_box">
+                        <div class="image_wrapper">
+                            <img src="~/img/gallery/44khss41.png" alt="Smart Classroom">
+                        </div>
+                        <div class="desc_wrapper">
+                            <h3>Smart <span>Classroom</span></h3>
+                            <p>Classroom In terms of classroom support, KHSS is fop among the other science coaching centers in Odisha. The classroom atmosphere is silent and disciplinable.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Computer Lab -->
+                <div class="col-lg-4 col-md-6 column_icon_box mb-30">
+                    <div class="icon_box">
+                        <div class="image_wrapper">
+                            <img src="~/img/gallery/44khss31.png" alt="Computer Lab">
+                        </div>
+                        <div class="desc_wrapper">
+                            <h3>Computer <span>Lab</span></h3>
+                            <p>A computer laboratory must be safe from any disruptive, non-pedagogical content; pupils and teachers may need authorized access credentials.It fosters technical.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sports Facility -->
+                <div class="col-lg-4 col-md-6 column_icon_box mb-30">
+                    <div class="icon_box">
+                        <div class="image_wrapper">
+                            <img src="~/img/gallery/Sports1.png" alt="Sports">
+                        </div>
+                        <div class="desc_wrapper">
+                            <h3>Sports <span>Facility</span></h3>
+                            <p>Some of these benefits include increased cardiovascular fitness, bone health, decreased risk of obesity, improved sleep, and better coordination and balance.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summer Camp -->
+                <div class="col-lg-4 col-md-6 column_icon_box mb-30">
+                    <div class="icon_box">
+                        <div class="image_wrapper">
+                            <img src="~/img/gallery/44khss12.png" alt="Summer Camp">
+                        </div>
+                        <div class="desc_wrapper">
+                            <h3>Summer <span>Camp</span></h3>
+                            <p>Summer camp is a community where children come together to have fun while learning lifelong lessons It’s a place to grow, play, and shine beyond the classroom.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hostel Facility -->
+                <div class="col-lg-4 col-md-6 column_icon_box mb-30">
+                    <div class="icon_box">
+                        <div class="image_wrapper">
+                            <img src="~/img/gallery/Hostel1.png" alt="Hostel Facility">
+                        </div>
+                        <div class="desc_wrapper">
+                            <h3>Hostel <span>Facility</span></h3>
+                            <p>Separate hostels for both Boys and Girls are available. Rooms are well furnished and hygienic food is provided . With clean rooms, nutritious meals, and 24/7 supervision.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transport Facility -->
+                <div class="col-lg-4 col-md-6 column_icon_box mb-30">
+                    <div class="icon_box">
+                        <div class="image_wrapper">
+                            <img src="~/img/gallery/44khss21.png" alt="Transport Facility">
+                        </div>
+                        <div class="desc_wrapper">
+                            <h3>Transport <span>Facility</span></h3>
+                            <p>Transport facility available at an affordable cost. Regularly used to transport students to and from school or school-related activities.GPS tracking and safety protocols .</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+<!-- gallery-area -->
+    <!-- gallery-area -->
+    @* <section class="gallery-area fix pt-0 pb-30 p-relative">
+        <div class="container">
+            <div class="row mb-20 justify-content-center align-items-end">
+                <div class="col-12">
+                    <div class="section-title wow fadeInDown animated" data-animation="fadeInDown" data-delay=".4s">
+                        <h5> Gallery</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="gallery-slider">
+            <div class="gallery-track">
+                
+                <div class="gallery-item"><img src="~/img/gallery/03 (1).png" alt="img"></div>
+                <div class="gallery-item"><img src="~/img/gallery/23 (1).png" alt="img"></div>
+                <div class="gallery-item"><img src="~/img/gallery/15 (1).png" alt="img"></div>
+                <div class="gallery-item"><img src="~/img/gallery/25 (1).png" alt="img"></div>
+                <div class="gallery-item"><img src="~/img/gallery/10 (1).png" alt="img"></div>
+                <div class="gallery-item"><img src="~/img/gallery/khss9 (1).png" alt="img"></div>
+                <div class="gallery-item"><img src="~/img/gallery/10 (1).png" alt="img"></div>
+                <div class="gallery-item"><img src="~/img/gallery/growth-2-988x1024 (1).png" alt="img"></div>
+                <div class="gallery-item"><img src="~/img/gallery/10 (1).png" alt="img"></div>
+                <div class="gallery-item"><img src="~/img/gallery/03 (1).png" alt="img"></div>
+                <div class="gallery-item"><img src="~/img/gallery/15 (1).png" alt="img"></div>
+
+                
+                <div class="gallery-item"><img src="~/img/gallery/03 (1).png" alt="img"></div>
+                <div class="gallery-item"><img src="~/img/gallery/23 (1).png" alt="img"></div>
+                <div class="gallery-item"><img src="~/img/gallery/15 (1).png" alt="img"></div>
+                <div class="gallery-item"><img src="~/img/gallery/25 (1).png" alt="img"></div>
+                <div class="gallery-item"><img src="~/img/gallery/10 (1).png" alt="img"></div>
+                <div class="gallery-item"><img src="~/img/gallery/khss9 (1).png" alt="img"></div>
+                <div class="gallery-item"><img src="~/img/gallery/10 (1).png" alt="img"></div>
+                <div class="gallery-item"><img src="~/img/gallery/growth-2-988x1024 (1).png" alt="img"></div>
+                <div class="gallery-item"><img src="~/img/gallery/10 (1).png" alt="img"></div>
+                <div class="gallery-item"><img src="~/img/gallery/03 (1).png" alt="img"></div>
+                <div class="gallery-item"><img src="~/img/gallery/15 (1).png" alt="img"></div>
+            </div>
+        </div>
+
+        
+        <div id="lightbox" class="lightbox">
+            <span class="close">&times;</span>
+            <img class="lightbox-content" id="lightbox-img">
+        </div>
+    </section> *@
+
+    <section class="gallery">
+        <h1 class="gallery-title">Gallery</h1>
+        <div class="gallery-content">
+            <img src="~/img/gallery/03 (1).png" alt="Image 1" onclick="openModal(this.src)">
+            <img src="~/img/gallery/23 (1).png" alt="Image 2" onclick="openModal(this.src)">
+            <img src="~/img/gallery/15 (1).png" alt="Image 3" onclick="openModal(this.src)">
+            <img src="~/img/gallery/25 (1).png" alt="Image 4" onclick="openModal(this.src)">
+            <img src="~/img/gallery/10 (1).png" alt="Image 5" onclick="openModal(this.src)">
+            <img src="~/img/gallery/khss9 (1).png" alt="Image 6" onclick="openModal(this.src)">
+            <img src="~/img/gallery/10 (1).png" alt="Image 7" onclick="openModal(this.src)">
+            <img src="~/img/gallery/growth-2-988x1024 (1).png" alt="Image 8" onclick="openModal(this.src)">
+            <img src="~/img/gallery/10 (1).png" alt="Image 9" onclick="openModal(this.src)">
+            <img src="~/img/gallery/03 (1).png" alt="Image 10" onclick="openModal(this.src)">
+            <img src="~/img/gallery/15 (1).png" alt="Image 11" onclick="openModal(this.src)">
+            <img src="~/img/gallery/14 (1).png" alt="Image 1" onclick="openModal(this.src)">
+            <img src="~/img/gallery/25 (1).png" alt="Image 2" onclick="openModal(this.src)">
+            <img src="~/img/gallery/23 (1).png" alt="Image 3" onclick="openModal(this.src)">
+            <img src="~/img/gallery/growth-2-988x1024 (1).png" alt="Image 4" onclick="openModal(this.src)">
+            <img src="~/img/gallery/10 (1).png" alt="Image 5" onclick="openModal(this.src)">
+            <img src="~/img/gallery/15 (1).png" alt="Image 6" onclick="openModal(this.src)">
+            <img src="~/img/gallery/10 (1).png" alt="Image 7" onclick="openModal(this.src)">
+            <img src="~/img/gallery/khss9 (1).png" alt="Image 8" onclick="openModal(this.src)">
+            <img src="~/img/gallery/growth-2-988x1024 (1).png" alt="Image 9" onclick="openModal(this.src)">
+            <img src="~/img/gallery/14 (1).png" alt="Image 10" onclick="openModal(this.src)">
+            <img src="~/img/gallery/khss9 (1).png" alt="Image 11" onclick="openModal(this.src)">
+        </div>
+    </section>
+
+    <!-- Modal for Zoomed Image -->
+    <div class="modal" id="imageModal">
+        <img src="" alt="Zoomed Image" id="modalImage">
+        <button class="cancel-btn" onclick="closeModal()">×</button>
+    </div>
+
+
+
+    <!-- gallery-area-end -->
+    
+
+<!-- blog-area -->
+<section id="blog" class="blog-area p-relative fix pt-20 pb-20">
+    <div class="container">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-lg-6">
+                <div class="section-title center-align mb-50 text-center wow fadeInDown animated" data-animation="fadeInDown" data-delay=".4s">
+                    <h5>Event</h5>
+                        <h2 style="color:#181615;font-size:20px">
+                        Education for All, Forever and the Always
+                    </h2>
+
+                </div>
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 col-md-6">
+                <div class="single-post2 hover-zoomin mb-30 wow fadeInUp animated" data-animation="fadeInUp" data-delay=".4s">
+                    <div class="blog-thumb2">
+                        <a href="#"><img src="~/img/blog/khss5-1024x341 (1).png" alt="img"></a>
+                        <div class="date-home">
+                            <i class="fal fa-calendar-alt"></i> 24th March 2025
+                        </div>
+                    </div>
+                    <div class="blog-content2" id="new">
+                        <div class="b-meta">
+                            <div class="meta-info">
+                               @*  <ul>
+                                    <li><i class="fal fa-user"></i> By Admin </li>
+                                    <li><i class="fal fa-comments"></i> 3 Comments</li>
+                                </ul> *@
+                            </div>
+                        </div>
+                            <h3>Cultural Expression</h3>
+                        <h4 style="color: black;">
+                            <a href="#"> 
+                                 Rich heritage expressed through dance
+                                 Festive atmosphere with vibrant energy
+                                 Elegant movements and traditional attire
+                                 Group harmony and synchronized performance
+                                 Artistry . 
+                            </a>
+                        </h4>
+                        @* <div class="blog-btn"><a href="blog-details.html"> Read More <i class="fal fa-long-arrow-right"></i></a></div> *@
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="single-post2 hover-zoomin mb-30 wow fadeInUp animated" data-animation="fadeInUp" data-delay=".4s">
+                    <div class="blog-thumb2">
+                        <a href="#"><img src="~/img/blog/khss3-1024x341 (1).png" alt="img"></a>
+                        <div class="date-home">
+                            <i class="fal fa-calendar-alt"></i> 24th March 2025
+                        </div>
+                    </div>
+                    <div class="blog-content2" id="new-1">
+
+                        <div class="b-meta">
+                            <div class="meta-info">
+                               @*  <ul>
+                                    <li><i class="fal fa-user"></i> By Admin </li>
+                                    <li><i class="fal fa-comments"></i> 3 Comments</li>
+                                </ul> *@
+                            </div>
+                        </div>
+                            <h3>Scientific Innovation</h3>
+                        <h4 style="color: black;">
+                             <a href="#">
+                                 Creative engineering and science models
+                                 Students collaborating and presenting together
+                                 Hands-on learning and discovery
+                                 Showcasing ideas with confidence
+                                 A drive to understand and build.
+                                
+
+                            </a>
+                        </h4>
+                        <div class="blog-btn"><a href="blog-details.html">@* Read More <i class="fal fa-long-arrow-right"></i> *@</a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="single-post2 mb-30 hover-zoomin wow fadeInUp animated" data-animation="fadeInUp" data-delay=".4s">
+                    <div class="blog-thumb2">
+                        <a href="#"><img src="~/img/blog/comment/hq720 (2).png" alt="img"></a>
+                        <div class="date-home">
+                            <i class="fal fa-calendar-alt"></i> 24th March 2025
+                        </div>
+                    </div>
+                    <div class="blog-content2" id="new-2">
+
+                        <div class="b-meta">
+                            <div class="meta-info">
+                                @* <ul>
+                                    <li><i class="fal fa-user"></i> By Admin </li>
+                                    <li><i class="fal fa-comments"></i> 3 Comments</li>
+                                </ul> *@
+                            </div>
+                        </div>
+                        <h3>Academic Excellence</h3>
+                        <h4 style="color: black;">
+                            <a href="#"> 
+                                Celebrating high scores and academic excellence.
+                                A moment of honor for the students and the institution.
+                                Public acknowledgment of hard work.
+                                Motivating future aspirants.
+                                A symbol of dedication .
+                            </a>
+                        </h4>
+                        <div class="blog-btn"><a href="blog-details.html">@* Read More <i class="fal fa-long-arrow-right"></i> *@</a></div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</section>
+<!-- blog-area-end -->
+</main>
+
+@* <div class="section_wrapper mfn-wrapper-for-wraps mcb-section-inner">
+    <div class="wrap mcb-wrap one tablet-one laptop-one mobile-one valign-top clearfix">
+        <div class="mcb-wrap-inner">
+            <!-- Section Heading -->
+            <div class="section_heading">
+                <h2>Our <span>Facilities</span></h2>
+            </div>
+            <!-- Smart Classroom -->
+            <div class="column column_icon_box">
+                <div class="icon_box">
+                    <div class="image_wrapper">
+                        <img src="https://kalingahighersecondary.org/wp-content/uploads/2025/02/44khss4.jpg" alt="Smart Classroom">
+                    </div>
+                    <div class="desc_wrapper">
+                        <h3>Smart <span>Classroom</span></h3>
+                        <p>Classroom In terms of classroom support, KHSS is fop among the other science coaching centers in Odisha. The classroom atmosphere is silent and disciplinable.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Computer Lab -->
+            <div class="column column_icon_box">
+                <div class="icon_box">
+                    <div class="image_wrapper">
+                        <img src="https://kalingahighersecondary.org/wp-content/uploads/2025/02/44khss3.jpg" alt="Computer Lab">
+                    </div>
+                    <div class="desc_wrapper">
+                        <h3>Computer <span>Lab</span></h3>
+                        <p>A computer laboratory must be safe from any disruptive, non-pedagogical content; pupils and teachers may need authorized access credentials.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sports -->
+            <div class="column column_icon_box">
+                <div class="icon_box">
+                    <div class="image_wrapper">
+                        <img src="http://kalingahighersecondary.org/wp-content/uploads/2022/07/Sports.jpg" alt="Sports">
+                    </div>
+                    <div class="desc_wrapper">
+                        <h3>Sports <span>Facility</span></h3>
+                        <p>Some of these benefits include increased cardiovascular fitness, bone health, decreased risk of obesity, improved sleep, and better coordination and balance.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summer Camp -->
+            <div class="column column_icon_box">
+                <div class="icon_box">
+                    <div class="image_wrapper">
+                        <img src="https://kalingahighersecondary.org/wp-content/uploads/2025/02/44khss1.jpg" alt="Summer Camp">
+                    </div>
+                    <div class="desc_wrapper">
+                        <h3>Summer <span>Camp</span></h3>
+                        <p>Summer camp is a community where children come together to have fun while learning lifelong lessons...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hostel Facility -->
+            <div class="column column_icon_box">
+                <div class="icon_box">
+                    <div class="image_wrapper">
+                        <img src="http://kalingahighersecondary.org/wp-content/uploads/2022/07/Hostel.jpg" alt="Hostel Facility">
+                    </div>
+                    <div class="desc_wrapper">
+                        <h3>Hostel <span>Facility</span></h3>
+                        <p>Separate hostels for both Boys and Girls are available. Rooms are well furnished and hygienic food is provided...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transport Facility -->
+            <div class="column column_icon_box">
+                <div class="icon_box">
+                    <div class="image_wrapper">
+                        <img src="https://kalingahighersecondary.org/wp-content/uploads/2025/02/44khss2.jpg" alt="Transport Facility">
+                    </div>
+                    <div class="desc_wrapper">
+                        <h3>Transport <span>Facility</span></h3>
+                        <p>Transport facility available at an affordable cost. Regularly used to transport students to and from school or school-related activities.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div> *@
+
+<script>
+    function openModal(src) {
+        const modal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        modalImage.src = src;
+        modal.style.display = 'flex';
+        document.querySelector('.gallery-content').style.animationPlayState = 'paused';
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('imageModal');
+        modal.style.display = 'none';
+        document.querySelector('.gallery-content').style.animationPlayState = 'running';
+    }
+</script>
+
+

@@ -1,0 +1,338 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Department</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== Global Reset & Base ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f9f9f9;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            background: #e8f0fe;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+            .hero h1 {
+                font-size: 2.5rem;
+                margin-bottom: 20px;
+                color: #1a73e8;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+        /* ===== About Section ===== */
+        .about {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            padding: 50px 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+            .about img {
+                flex: 1 1 400px;
+            }
+
+        .about-content {
+            flex: 2 1 500px;
+        }
+
+            .about-content h2 {
+                color: #1a73e8;
+                margin-bottom: 20px;
+                font-size: 2rem;
+            }
+
+            .about-content p {
+                margin-bottom: 15px;
+                font-size: 1rem;
+            }
+
+        /* ===== Labs & Facilities Section ===== */
+        .labs {
+            padding: 50px 20px;
+        }
+
+            .labs h2 {
+                text-align: center;
+                color: #1a73e8;
+                margin-bottom: 40px;
+                font-size: 2rem;
+            }
+
+        .lab-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .lab-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+            .lab-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            }
+
+            .lab-card i {
+                font-size: 2rem;
+                color: #1a73e8;
+                margin-bottom: 15px;
+            }
+
+            .lab-card h3 {
+                margin-bottom: 10px;
+                color: #1a73e8;
+            }
+
+            .lab-card p {
+                font-size: 0.95rem;
+            }
+
+        /* ===== Responsive ===== */
+        /* Laptop/Desktop: >1024px */
+        @@media (min-width: 1025px) {
+            .lab-cards
+
+        {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        }
+        /* Tablet: 768px - 1024px */
+        @@media (min-width: 768px) and (max-width: 1024px) {
+            .about
+
+        {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .about img, .about-content {
+            flex: 1 1 100%;
+        }
+
+        .lab-cards {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        }
+        /* Mobile: <768px */
+        @@media (max-width: 767px) {
+            .hero h1
+
+        {
+            font-size: 1.8rem;
+        }
+
+        .hero p {
+            font-size: 1rem;
+        }
+
+        .lab-cards {
+            grid-template-columns: 1fr;
+        }
+
+        .about-content h2 {
+            font-size: 1.8rem;
+        }
+
+        }
+
+        .breadcrumb-area {
+            position: relative;
+            width: 100%;
+            min-height: 250px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            /* Center content vertically & horizontally */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+            .breadcrumb-area::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0,0,0,0.4); /* dark overlay */
+                z-index: 1;
+            }
+
+        .breadcrumb-content {
+            position: relative;
+            z-index: 2;
+            color: ghostwhite;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+            .breadcrumb-content h2 {
+                font-size: 42px;
+                margin-bottom: 10px;
+            }
+
+            .breadcrumb-content p {
+                font-size: 16px;
+                margin-bottom: 15px;
+                line-height: 1.4;
+            }
+
+        /* Breadcrumb navigation */
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 0;
+            margin: 0;
+            background: transparent;
+        }
+
+            .breadcrumb a {
+                color: ghostwhite;
+                text-decoration: none;
+            }
+
+        /* Responsive Adjustments */
+        @@media (max-width: 1024px) {
+            .breadcrumb-content h2
+
+        {
+            font-size: 32px;
+        }
+
+        .breadcrumb-content p {
+            font-size: 14px;
+        }
+
+        }
+
+        @@media (max-width: 767px) {
+            .breadcrumb-content h2
+
+        {
+            font-size: 24px;
+        }
+
+        .breadcrumb-content p {
+            font-size: 12px;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <!-- breadcrumb-area -->
+    <section class="breadcrumb-area" style="background-image: url('../../img/gallery/academic-bg.jpg');">
+        <div class="breadcrumb-content">
+            <h2 style="color: ghostwhite; font-family: system-ui;">Science</h2>
+            @* <p>Where Learning Meets Excellence</p> *@
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="/Home/index/" style="color: ghostwhite; font-family: system-ui;">Home</a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page" style="color: ghostwhite; font-family: system-ui;">
+                        Science
+                    </li>
+
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Welcome to Our Science Department</h1>
+            <p>Explore our state-of-the-art labs and comprehensive science education facilities.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <img src="~/img/gallery/44khss41.png" alt="Science Lab">
+        <div class="about-content">
+            <h2>About Our Department</h2>
+            <p>The Science Department is committed to providing students with excellent academic knowledge and practical experience. Our curriculum covers Physics, Chemistry, Biology, Mathematics, and Computer Science.</p>
+            <p>Our faculty members are highly qualified and experienced in guiding students through interactive learning and laboratory experiments.</p>
+        </div>
+    </section>
+
+    <!-- Labs & Facilities Section -->
+    <section class="labs">
+        <div class="container">
+            <h2>Our Labs & Facilities</h2>
+            <div class="lab-cards">
+                <div class="lab-card">
+                    <i class="fas fa-atom"></i>
+                    <h3>Physics Lab</h3>
+                    <p>Equipped with modern instruments for experiments in mechanics, optics, and electricity.</p>
+                </div>
+                <div class="lab-card">
+                    <i class="fas fa-flask"></i>
+                    <h3>Chemistry Lab</h3>
+                    <p>Well-equipped for chemical reactions, titrations, and organic/inorganic experiments.</p>
+                </div>
+                <div class="lab-card">
+                    <i class="fas fa-dna"></i>
+                    <h3>Biology Lab</h3>
+                    <p>Microscopes, specimens, and molecular biology tools for practical study of life sciences.</p>
+                </div>
+                <div class="lab-card">
+                    <i class="fas fa-computer"></i>
+                    <h3>Computer Lab</h3>
+                    <p>High-end PCs and software for programming, simulations, and scientific computing.</p>
+                </div>
+                <div class="lab-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>Earth Science Lab</h3>
+                    <p>Geology kits, weather instruments, and environmental science tools for field studies.</p>
+                </div>
+                <div class="lab-card">
+                    <i class="fas fa-calculator"></i>
+                    <h3>Mathematics Resources</h3>
+                    <p>Interactive mathematical tools and resources to strengthen analytical skills.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

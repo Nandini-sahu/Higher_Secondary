@@ -1,0 +1,477 @@
+﻿<!-- ===============================
+     GALLERY SECTION (RESPONSIVE + POPUP)
+=================================-->
+
+<style>
+    /* RESET & BASE STYLES */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Poppins", sans-serif;
+        background-color: #f9fafc;
+        color: #333;
+        line-height: 1.6;
+    }
+
+    /* BREADCRUMB */
+    .breadcrumb-area {
+        position: relative;
+        background-size: cover;
+        background-position: center;
+        padding: 100px 0;
+        color: white;
+        text-align: center;
+    }
+
+        .breadcrumb-area::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0);
+        }
+
+        .breadcrumb-area .breadcrumb-title,
+        .breadcrumb-area nav {
+            position: relative;
+            z-index: 2;
+        }
+
+    /* NAV TABS */
+    .nav-tabs {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 40px;
+        border: none;
+        gap: 10px;
+    }
+
+        .nav-tabs .nav-link {
+            background: #e9ecef;
+            color: #333;
+            border-radius: 50px;
+            padding: 10px 24px;
+            font-weight: 600;
+            border: none;
+            transition: 0.3s;
+        }
+
+            .nav-tabs .nav-link.active,
+            .nav-tabs .nav-link:hover {
+                background: #007bff;
+                color: #fff;
+                box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+            }
+
+    /* GALLERY SECTION */
+    .rs-gallery {
+        padding: 80px 0 120px 0; /* Bottom padding to push footer */
+    }
+
+    /* Each image box */
+    .gallery-img {
+        position: relative;
+        overflow: hidden;
+        border-radius: 12px;
+        margin-bottom: 30px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: none; /* Default: hidden */
+    }
+
+        .gallery-img.active {
+            display: block; /* Only active ones visible */
+        }
+
+        /* Image styling */
+        .gallery-img img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+            display: block;
+        }
+
+        /* Hover effect */
+        .gallery-img:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-img::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 123, 255, 0.4);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-img:hover::before {
+            opacity: 1;
+        }
+
+    /* MODAL POPUP */
+    .image-popup-modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.85);
+        display: none; /* hide from layout when inactive */
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: 0.3s ease;
+    }
+
+        .image-popup-modal.active {
+            display: flex; /* Show modal */
+        }
+
+    .image-popup-content {
+        position: relative;
+        animation: zoomIn 0.4s ease;
+    }
+
+        .image-popup-content img {
+            max-width: 90vw;
+            max-height: 85vh;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+    .image-popup-close {
+        position: absolute;
+        top: -20px;
+        right: -20px;
+        background: #ff4757;
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+        .image-popup-close:hover {
+            background: #e84118;
+        }
+
+    /* ANIMATION */
+    @@keyframes zoomIn {
+        from
+
+    {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    }
+
+    /* RESPONSIVE GALLERY */
+    @@media (max-width: 992px) {
+        .breadcrumb-area h2
+
+    {
+        font-size: 32px;
+    }
+
+    .gallery-img img {
+        height: 220px;
+    }
+
+    }
+
+    @@media (max-width: 768px) {
+        .breadcrumb-area
+
+    {
+        padding: 60px 0;
+    }
+
+    .nav-tabs .nav-link {
+        padding: 8px 18px;
+        font-size: 14px;
+    }
+
+    .gallery-img img {
+        height: 200px;
+    }
+
+    }
+
+    @@media (max-width: 576px) {
+        .gallery-img img
+
+    {
+        height: 180px;
+    }
+
+    .image-popup-close {
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+    }
+
+    }
+
+    .rs-gallery {
+        padding: 33px 0px 5px 0;
+    }
+
+        .rs-gallery .mb-30 {
+            margin-bottom: 3px;
+        }
+
+
+
+</style>
+
+<!-- ======= Breadcrumb Section ======= -->
+<section class="breadcrumb-area d-flex p-relative align-items-center justify-content-center"
+         style="
+             background-image: url(../../img/blog/facilities.jpeg);
+             background-size: cover;           /* Prevent image stretching */
+             background-position: center;      /* Center the image */
+             background-repeat: no-repeat;     /* Prevent repetition */
+             position: relative;
+             width: 100%;
+             min-height:150px;                /* Adjust height if needed */
+         ">
+
+    <!-- Light black overlay -->
+    <div style="
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.4);
+        z-index: 1;">
+    </div>
+
+    <!-- Breadcrumb Content -->
+    <div class="container" style="position: relative; z-index: 2; text-align: center;">
+        <div class="breadcrumb-title" style="color: ghostwhite;">
+            <h2 style="font-size: 42px; margin-bottom: 6px; color:ghostwhite; font:700;">Our Gallery</h2>
+            <p style="font-size: 16px; margin-bottom: 15px; color: ghostwhite;">
+                @* Capturing Moments, Showcasing Memories *@
+            </p>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center"
+                    style="background: transparent; padding: 0; margin: 0;">
+                    <li class="breadcrumb-item">
+                        <a href="/Home/index/" style="color: ghostwhite;  font-family: system-ui;">Home</a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page" style="color: ghostwhite; font-family: system-ui;">Our Gallery</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</section>
+
+<!-- ======= Gallery Section ======= -->
+<div class="rs-gallery">
+    <div class="container">
+        <ul class="nav nav-tabs mb-4" id="galleryTabs" role="tablist">
+            <li class="nav-item"><a class="nav-link active" id="all-tab" href="#all" role="tab" data-category="all">All</a></li>
+            <li class="nav-item"><a class="nav-link" id="activities-tab" href="#activities" role="tab" data-category="activities">Activities</a></li>
+            <li class="nav-item"><a class="nav-link" id="function-tab" href="#function" role="tab" data-category="function">Function</a></li>
+            <li class="nav-item"><a class="nav-link" id="farewell-tab" href="#farewell" role="tab" data-category="farewell">Farewell</a></li>
+        </ul>
+
+        <div class="row" id="galleryRow">
+            <!-- Activities: 3 images -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="gallery-img active" data-category="activities">
+                    <img src="~/img/gallery/03 (1).png" alt="Gallery Image">
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="gallery-img active" data-category="activities">
+                    <img src="~/img/gallery/10 (1).png" alt="Gallery Image">
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="gallery-img active" data-category="activities">
+                    <img src="~/img/gallery/14 (1).png" alt="Gallery Image">
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="gallery-img active" data-category="activities">
+                    <img src="~/img/gallery/03 (1).png" alt="Gallery Image">
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="gallery-img active" data-category="activities">
+                    <img src="~/img/gallery/10 (1).png" alt="Gallery Image">
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="gallery-img active" data-category="activities">
+                    <img src="~/img/gallery/14 (1).png" alt="Gallery Image">
+                </div>
+            </div>
+
+            <!-- Function: 3 images -->
+            <div class="col-lg-4 mb-30 col-md-6">
+                <div class="gallery-img" data-category="function">
+                    <img src="~/img/gallery/15 (1).png" alt="Gallery Image">
+                </div>
+            </div>
+
+            <div class="col-lg-4 mb-30 col-md-6">
+                <div class="gallery-img" data-category="function">
+                    <img src="~/img/gallery/23 (1).png" alt="Gallery Image">
+                </div>
+            </div>
+
+            <div class="col-lg-4 mb-30 col-md-6">
+                <div class="gallery-img" data-category="function">
+                    <img src="~/img/gallery/25 (1).png" alt="Gallery Image">
+                </div>
+            </div>
+            <div class="col-lg-4 mb-30 col-md-6">
+                <div class="gallery-img" data-category="function">
+                    <img src="~/img/gallery/15 (1).png" alt="Gallery Image">
+                </div>
+            </div>
+
+            <div class="col-lg-4 mb-30 col-md-6">
+                <div class="gallery-img" data-category="function">
+                    <img src="~/img/gallery/23 (1).png" alt="Gallery Image">
+                </div>
+            </div>
+
+            <div class="col-lg-4 mb-30 col-md-6">
+                <div class="gallery-img" data-category="function">
+                    <img src="~/img/blog/khss5-1024x341 (1).png" alt="Gallery Image">
+                </div>
+            </div>
+
+
+            <!-- Farewell: 3 images -->
+            <div class="col-lg-4 mb-30 col-md-6">
+                <div class="gallery-img" data-category="farewell">
+                    <img src="~/img/gallery/Canteen1 (1).png" alt="Gallery Image">
+                </div>
+            </div>
+
+            <div class="col-lg-4 mb-30 col-md-6">
+                <div class="gallery-img" data-category="farewell">
+                    <img src="~/img/gallery/growth-2-988x1024 (1).png" alt="Gallery Image">
+                </div>
+            </div>
+
+            <div class="col-lg-4 mb-30 col-md-6">
+                <div class="gallery-img" data-category="farewell">
+                    <img src="~/img/gallery/khss9 (1).png" alt="Gallery Image">
+                </div>
+            </div>
+            <div class="col-lg-4 mb-30 col-md-6">
+                <div class="gallery-img" data-category="farewell">
+                    <img src="~/img/gallery/Canteen1 (1).png" alt="Gallery Image">
+                </div>
+            </div>
+
+            <div class="col-lg-4 mb-30 col-md-6">
+                <div class="gallery-img" data-category="farewell">
+                    <img src="~/img/gallery/growth-2-988x1024 (1).png" alt="Gallery Image">
+                </div>
+            </div>
+
+            <div class="col-lg-4 mb-30 col-md-6">
+                <div class="gallery-img" data-category="farewell">
+                    <img src="~/img/gallery/khss9 (1).png" alt="Gallery Image">
+                </div>
+            </div>
+
+            <!-- Additional images for All (extras) -->
+            <div class="col-lg-4 md-mb-30 col-md-6">
+                <div class="gallery-img active" data-category="all">
+                    <img src="~/img/gallery/Hostel1.png" alt="Gallery Image">
+                </div>
+            </div>
+
+            <div class="col-lg-4 sm-mb-30 col-md-6">
+                <div class="gallery-img active" data-category="all">
+                    <img src="~/img/gallery/03 (1).png" alt="Gallery Image">
+                </div>
+            </div>
+            <div class="col-lg-4 sm-mb-30 col-md-6">
+                <div class="gallery-img active" data-category="all">
+                    <img src="~/img/gallery/03 (1).png" alt="Gallery Image">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ======= POPUP MODAL ======= -->
+<div class="image-popup-modal" id="popupModal">
+    <div class="image-popup-content">
+        <button class="image-popup-close" id="closePopup">&times;</button>
+        <img src="" alt="Popup Image" id="popupImage">
+    </div>
+</div>
+
+<!-- ======= JS for Tabs and Popup ======= -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+         const tabLinks = document.querySelectorAll('.nav-link');
+         const galleryImages = document.querySelectorAll('.gallery-img');
+         const popupModal = document.getElementById("popupModal");
+         const popupImage = document.getElementById("popupImage");
+         const closePopup = document.getElementById("closePopup");
+
+         // Tab filter logic
+         tabLinks.forEach(link => {
+             link.addEventListener('click', (e) => {
+                 e.preventDefault();
+                 const category = link.getAttribute('data-category');
+
+                 tabLinks.forEach(tab => tab.classList.remove('active'));
+                 link.classList.add('active');
+
+                 galleryImages.forEach(img => {
+                     img.classList.remove('active');
+                     if (category === 'all' || img.getAttribute('data-category') === category) {
+                         img.classList.add('active');
+                     }
+                 });
+             });
+         });
+
+         // Modal popup logic
+         galleryImages.forEach(imgDiv => {
+             const img = imgDiv.querySelector('img');
+             img.addEventListener("click", () => {
+                 popupImage.src = img.src;
+                 popupModal.classList.add("active");
+             });
+         });
+
+         closePopup.addEventListener("click", () => {
+             popupModal.classList.remove("active");
+         });
+
+         popupModal.addEventListener("click", (e) => {
+             if (e.target === popupModal) {
+                 popupModal.classList.remove("active");
+             }
+         });
+     });
+</script>

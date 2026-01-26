@@ -1,0 +1,440 @@
+﻿<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #f8f9fc;
+        color: #333;
+        margin: 0;
+    }
+
+    /* Breadcrumb Section */
+    .breadcrumb-area {
+        background-size: cover;
+        background-position: center;
+        padding: 80px 0;
+        color: #fff;
+        text-align: center;
+        position: relative;
+    }
+
+        .breadcrumb-area::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0);
+        }
+
+    .breadcrumb-wrap {
+        position: relative;
+        z-index: 2;
+    }
+
+    .breadcrumb-title h2 {
+        font-size: 38px;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .breadcrumb a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .breadcrumb-item + .breadcrumb-item::before {
+        color: #fff;
+    }
+
+    /* Curriculum Section */
+    .curriculum-area {
+        padding: 80px 0;
+        background: #f8f9fc;
+    }
+
+    .section-title h2 {
+        font-size: 34px;
+        font-weight: 800;
+        color: #222;
+        margin-bottom: 15px;
+    }
+
+    .section-title span {
+        color: #007bff;
+    }
+
+    .section-title p {
+        font-size: 16px;
+        color: #555;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    /* Curriculum Cards */
+    .curriculum-card {
+        background: #fff;
+        border-radius: 18px;
+        overflow: hidden;
+        transition: all 0.35s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        position: relative;
+        text-align: center;
+        height: 100%;
+    }
+
+        /* Accent Line */
+        .curriculum-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 5px;
+            width: 100%;
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+        }
+
+    /* Category Colors */
+    .science::before {
+        background: #007bff;
+    }
+
+    .commerce::before {
+        background: #28a745;
+    }
+
+    .arts::before {
+        background: #ff6f61;
+    }
+
+    .co-curricular::before {
+        background: #ffc107;
+    }
+
+    .digital::before {
+        background: #17a2b8;
+    }
+
+    .library::before {
+        background: #6f42c1;
+    }
+
+    /* ✅ Image Container Fix */
+    .curriculum-card img {
+        width: 100%;
+        height: 187px;
+        object-fit: cover;
+        border-bottom: 1px solid #eee;
+        display: block;
+        transition: transform 0.4s ease;
+        transform-origin: center center;
+        will-change: transform;
+    }
+
+    .curriculum-card:hover img {
+        transform: scale(1.12);
+    }
+
+    /* ✅ Ensure text stays in place */
+    .curriculum-card {
+        overflow: hidden;
+    }
+
+        /* Text Section */
+        .curriculum-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2a2a2a;
+            margin: 20px 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .curriculum-card p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+            padding: 0 20px 25px;
+        }
+
+        /* Hover Effects */
+        .curriculum-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+            .curriculum-card:hover h3 {
+                color: #007bff;
+            }
+    /* View Details Button */
+    .view-btn {
+        display: inline-block;
+        margin-bottom: 25px;
+        padding: 10px 25px;
+        background: #007bff;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+        border-radius: 30px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+        .view-btn:hover {
+            background: #0056b3;
+            transform: translateY(-3px);
+        }
+    /* Responsive Adjustments */
+    @@media (max-width: 992px) {
+        .curriculum-card img {
+            height: 200px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .curriculum-card img {
+            height: 180px;
+        }
+
+        .section-title h2 {
+            font-size: 28px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .curriculum-card img {
+            height: 160px;
+        }
+    }
+
+    .breadcrumb-title h2 {
+        color:ghostwhite;
+    }
+
+    .breadcrumb-title h2 {
+        font-size: 38px;
+        font-weight: 700;
+    }
+
+    .breadcrumb-area {
+        min-height:320px;
+    }
+
+    .breadcrumb li {
+        font-family: system-ui;
+    }
+
+    .breadcrumb li {
+        font-family: system-ui;
+    }
+
+    .curriculum-area {
+        background: aliceblue;
+    }
+
+    .project-detail {
+        position: relative;
+        padding: 37px 0 120px;
+    }
+
+    a:hover {
+        color: #f2f7f5;
+    }
+
+    .breadcrumb-area {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .breadcrumb-title {
+        font-size: 42px;
+        font-weight: 600;
+    }
+
+    .breadcrumb-subtitle {
+        font-size: 16px;
+    }
+
+    /* Responsive Adjustments */
+    @@media (max-width: 992px) {
+        .breadcrumb-title
+
+    {
+        font-size: 34px;
+    }
+
+    .breadcrumb-subtitle {
+        font-size: 15px;
+    }
+
+    .breadcrumb-area {
+        min-height: 220px;
+    }
+
+    }
+
+    @@media (max-width: 768px) {
+        .breadcrumb-title
+
+    {
+        font-size: 28px;
+    }
+
+    .breadcrumb-subtitle {
+        font-size: 14px;
+    }
+
+    .breadcrumb-area {
+        min-height: 200px;
+    }
+
+    }
+
+    @@media (max-width: 576px) {
+        .breadcrumb-title
+
+    {
+        font-size: 24px;
+    }
+
+    .breadcrumb-subtitle {
+        font-size: 13px;
+    }
+
+    .breadcrumb-area {
+        min-height: 180px;
+        padding: 20px;
+    }
+
+    .breadcrumb ol {
+        flex-wrap: wrap;
+        font-size: 13px;
+    }
+
+    }
+
+</style>
+<!-- breadcrumb-area -->
+<section class="breadcrumb-area d-flex align-items-center justify-content-center"
+         style="
+        position: relative;
+        width: 100%;
+        min-height: 250px;
+        background-image: url(../../img/bg/event.png);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        overflow: hidden;
+    ">
+
+    <!-- Light Black Overlay -->
+    <div style="
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.45);
+        z-index: 1;
+    "></div>
+
+    <!-- Breadcrumb Content -->
+    <div class="container text-center" style="position: relative; z-index: 2; color: ghostwhite;">
+        <h2 class="breadcrumb-title" style="font-size: 42px; margin-bottom: 8px; color: ghostwhite;">Academic</h2>
+        <p class="breadcrumb-subtitle" style="font-size: 16px; margin-bottom: 15px;">
+            @* Empowering Education, Inspiring Futures *@
+        </p>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center" style="background: transparent; padding: 0; margin: 0;">
+                <li class="breadcrumb-item">
+                    <a href="/Home/index/" style="color: ghostwhite;">Home</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page" style="color: ghostwhite;">Academic</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- ✅ UPDATED CURRICULUM SECTION -->
+<section id="curriculum" class="curriculum-area pt-50 pb-50">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="section-title text-center mb-50 wow fadeInDown">
+                    <h2>Our <span>Curriculum</span></h2>
+                    <p>We provide a well-balanced curriculum that develops academic excellence, critical thinking, and personal growth across Science, Commerce, and Arts streams.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Science -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".2s">
+                <div class="curriculum-card science">
+                    <img src="~/img/gallery/ORFF4K0.jpg" alt="Science">
+                    <h3>Science</h3>
+                    <p>Focus on Physics, Chemistry, Mathematics, Biology, and Computer Science. Designed for students aspiring for engineering, medicine, and research careers.</p>
+                    <a href="/Home/CourseDetails/" class="view-btn">View Details</a>
+                </div>
+            </div>
+
+            <!-- Commerce -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".3s">
+                <div class="curriculum-card commerce">
+                    <img src="~/img/gallery/franchise-business.png" alt="Commerce">
+                    <h3>Commerce</h3>
+                    <p>Subjects include Accountancy, Economics, Business Studies, and Entrepreneurship, preparing students for professional courses and corporate careers.</p>
+                    <a href="/Home/Commerce" class="view-btn">View Details</a>
+                </div>
+            </div>
+
+            <!-- Arts -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".4s">
+                <div class="curriculum-card arts">
+                    <img src="~/img/gallery/view-ancient-paper-scroll-writing-documenting.jpg" alt="Arts">
+                    <h3>Arts</h3>
+                    <p>Includes History, Political Science, Education, Sociology, and Languages, encouraging analytical and creative skills for careers in humanities and civil services.</p>
+                    <a href="/Home/Arts" class="view-btn">View Details</a>
+
+                </div>
+            </div>
+
+            <!-- Co-Curricular -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".5s">
+                <div class="curriculum-card co-curricular">
+                    <img src="~/img/gallery/02.png" alt="Co-Curricular">
+                    <h3>Co-Curricular</h3>
+                    <p>Sports, arts, debates, cultural programs, and leadership training to ensure holistic student development beyond academics creating well-rounded individuals ready to face global challenges.</p>
+                    <a href="/Home/CoCurricular" class="view-btn">View Details</a>
+                </div>
+            </div>
+
+            <!-- Skill Development and Enrichment -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".6s">
+                <div class="curriculum-card digital">
+                    <img src="~/img/gallery/ChatGPT Image Oct 6, 2025, 11_50_38 AM.png" alt="Skill Development and Enrichment">
+                    <h3>Skill Development and Enrichment</h3>
+                    <p>Computer literacy and digital learning programs,Career counseling and personality development workshops,Spoken English and communication training,.</p>
+                    <a asp-controller="Home" asp-action="SkillDevelopment" class="view-btn">View Details</a>
+
+                </div>
+            </div>
+
+            <!-- labs -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".7s">
+                <div class="curriculum-card library">
+                    <img src="~/img/gallery/lab.png" alt="Labs">
+                    <h3>Labs</h3>
+                    <p>
+                        State-of-the-art Physics, Chemistry, Biology, and Computer Labs provide hands-on experience. <br>
+                        These modern labs help strengthen conceptual understanding and foster practical learning.
+                    </p>
+                    <a href="/Home/LabsAndFacilities" class="view-btn">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    new WOW().init();
+</script>

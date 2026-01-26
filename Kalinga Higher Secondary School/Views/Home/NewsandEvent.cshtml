@@ -1,0 +1,495 @@
+﻿<style>
+
+
+    .breadcrumb-title h2 {
+        color: ghostwhite;
+    }
+
+    .breadcrumb-area {
+        min-height:554px;
+    }
+
+    p {
+        margin-bottom: 22px;
+    }
+
+    .breadcrumb-title h2 {
+        font-size:38px;
+        font-weight:700;
+    }
+
+    .breadcrumb li {
+        font-family: system-ui;
+    }
+
+    <!-- service area styling -->
+    .news-box {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+        .news-box:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+        }
+
+    .news-img {
+        position: relative;
+        overflow: hidden;
+    }
+
+        .news-img img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+    .news-box:hover .news-img img {
+        transform: scale(1.05);
+    }
+
+    /* Share Button */
+    .share-btn {
+        position: absolute;
+        bottom: 15px;
+        right: 15px;
+        background: #fff;
+        color: #333;
+        border-radius: 50%;
+        padding: 10px;
+        cursor: pointer;
+        z-index: 3;
+        transition: all 0.3s ease;
+    }
+
+        .share-btn:hover {
+            background: #007bff;
+            color: #fff;
+        }
+
+    /* Hidden share menu */
+    .share-menu {
+        position: absolute;
+        bottom: -80px;
+        right: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.4s ease;
+    }
+
+        .share-menu a {
+            background: #fff;
+            color: #333;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+            .share-menu a:hover {
+                background: #007bff;
+                color: #fff;
+            }
+
+    /* Show on hover */
+    .news-box:hover .share-menu {
+        bottom: 60px;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* Content */
+    .news-content {
+        padding: 20px;
+        text-align: center;
+    }
+
+        .news-content h4 {
+            font-size: 20px;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        .news-content p {
+            font-size: 15px;
+            color: #555;
+        }
+
+    /* Responsive Design */
+    @@media (max-width: 991px) {
+        .news-content h4
+
+    {
+        font-size: 18px;
+    }
+
+    .news-content p {
+        font-size: 14px;
+    }
+
+    }
+
+    @@media (max-width: 767px) {
+        .news-img img
+
+    {
+        height: 200px;
+    }
+
+    }
+
+    @@media (max-width: 575px) {
+        .news-img img
+
+    {
+        height: 180px;
+    }
+
+    }
+
+    .section-title p {
+        margin-top: 11px;
+        margin-bottom: -54px;
+    }
+    /* Hover popup effect */
+    .news-box:hover .news-img img {
+        transform: scale(1.08); /* Zoom-in effect */
+        border-color: #46a29f; /* Change border color on hover */
+        box-shadow: 0 8px 20px rgba(0,0,0,0.25); /* popup shadow */
+    }
+
+    .news-box {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .news-box:hover {
+            transform: translateY(-8px);
+        }
+
+    /* Set background color for section */
+    .news-events-section {
+        background: aliceblue !important;
+    }
+
+    /* White news boxes with soft shadows */
+    .news-box {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    /* Image styling with border */
+    .news-img img {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+        border-radius:12px;
+        transition: all 0.4s ease-in-out;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Hover popup + border color change */
+    .news-box:hover .news-img img {
+        transform: scale(1.08);
+        border-color: #fff; /* Darker shade for hover effect */
+        box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    /* Slight lift effect on hover */
+    .news-box:hover {
+        transform: translateY(-8px);
+    }
+
+
+
+</style>
+
+
+
+
+
+
+<!-- breadcrumb-area -->
+<!-- ===============================
+     BREADCRUMB AREA - OUR EVENT PAGE
+=================================-->
+<section class="breadcrumb-area d-flex align-items-center justify-content-center"
+         style="
+        position: relative;
+        width: 100%;
+        min-height: 250px;
+        background-image: url(../../img/bg/event.png);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        overflow: hidden;
+    ">
+
+    <!-- Light Black Overlay -->
+    <div style="
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.45);
+        z-index: 1;
+    "></div>
+
+    <!-- Breadcrumb Content -->
+    <div class="container text-center" style="position: relative; z-index: 2; color: ghostwhite;">
+        <h2 class="breadcrumb-title" style="font-size: 42px; margin-bottom: 8px; color: ghostwhite;">Our Event</h2>
+        <p class="breadcrumb-subtitle" style="font-size: 16px; margin-bottom: 15px;">
+            @* Empowering Education, Inspiring Futures *@
+        </p>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center" style="background: transparent; padding: 0; margin: 0;">
+                <li class="breadcrumb-item">
+                    <a href="/Home/index/" style="color: ghostwhite;">Home</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page" style="color: ghostwhite;">Our Event</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+<!-- breadcrumb-area-end -->
+<!-- service-area -->
+<section class="news-events-section pt-25 pb-90" style="background:#FCFAF8;">
+    <div class="container">
+        <div class="section-title text-center mb-50">
+            <h2>Our School News & Events</h2>
+            <p>Stay updated with our latest happenings and achievements</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- ===== Box 1 ===== -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="news-box">
+                    <div class="news-img">
+                        <img src="~/img/gallery/02.png" alt="Annual Sports Day">
+                        @* <div class="share-menu">
+                            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+                        </div> *@
+                        @* <div class="share-btn"><i class="fa-solid fa-share-nodes"></i></div> *@
+                    </div>
+                    <div class="news-content">
+                        <h4>Annual Sports Day 2025</h4>
+                        <p>Our students showcased their talents and team spirit in a day full of energy and enthusiasm.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== Box 2 ===== -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="news-box">
+                    <div class="news-img">
+                        <img src="~/img/gallery/event13.png" alt="Science Exhibition">
+                        <div class="share-menu">
+                            @* <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a> *@
+                        </div>
+                        @* <div class="share-btn"><i class="fa-solid fa-share-nodes"></i></div> *@
+                    </div>
+                    <div class="news-content">
+                        <h4>Science Exhibition</h4>
+                        <p>Students displayed innovative projects highlighting creativity and scientific thinking.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== Box 3 ===== -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="news-box">
+                    <div class="news-img">
+                        <img src="~/img/gallery/10 (1).png" alt="Independence Day">
+                        <div class="share-menu">
+                            @* <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a> *@
+                        </div>
+                        @* <div class="share-btn"><i class="fa-solid fa-share-nodes"></i></div> *@
+                    </div>
+                    <div class="news-content">
+                        <h4>Independence Day Celebration</h4>
+                        <p>Our students and staff celebrated with patriotic performances and cultural programs.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== Box 4 ===== -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="news-box">
+                    <div class="news-img">
+                        <img src="~/img/gallery/kalingam5.jpg" alt="Cultural Fest">
+                        <div class="share-menu">
+                            @* <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a> *@
+                        </div>
+                        @* <div class="share-btn"><i class="fa-solid fa-share-nodes"></i></div> *@
+                    </div>
+                    <div class="news-content">
+                        <h4>Cultural Fest</h4>
+                        <p>Celebrating diversity through art, music, and dance performances by our students.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== Box 5 ===== -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="news-box">
+                    <div class="news-img">
+                        <img src="~/img/gallery/25 (1).png" alt="Teachers Day">
+                        <div class="share-menu">
+                            @* <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a> *@
+                        </div>
+                        @* <div class="share-btn"><i class="fa-solid fa-share-nodes"></i></div> *@
+                    </div>
+                    <div class="news-content">
+                        <h4>Teachers’ Day Celebration</h4>
+                        <p>A heartfelt tribute to our teachers who inspire and guide students every day.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== Box 6 ===== -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="news-box">
+                    <div class="news-img">
+                        <img src="~/img/gallery/event1 (1).png" alt="Art Competition">
+                        <div class="share-menu">
+                            @* <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a> *@
+                        </div>
+                        @* <div class="share-btn"><i class="fa-solid fa-share-nodes"></i></div> *@
+                    </div>
+                    <div class="news-content">
+                        <h4>Art Competition</h4>
+                        <p>Students expressed their creativity and imagination through vibrant artwork.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- ===== Box 7 ===== -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="news-box">
+                    <div class="news-img">
+                        <img src="~/img/gallery/14 (1).png" alt="Sports Workshop">
+                        <div class="share-menu">
+                            @* <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a> *@
+                        </div>
+                    </div>
+                    <div class="news-content">
+                        <h4>Sports Workshop</h4>
+                        <p>Students participated in skill-building sports activities guided by professional trainers.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== Box 8 ===== -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="news-box">
+                    <div class="news-img">
+                        <img src="~/img/gallery/kalinga7.jpg" alt="Debate Competition">
+                        <div class="share-menu">
+                            @* <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a> *@
+                        </div>
+                    </div>
+                    <div class="news-content">
+                        <h4>Debate Competition</h4>
+                        <p>Students showcased their oratory and critical thinking skills in a lively debate session.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== Box 9 ===== -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="news-box">
+                    <div class="news-img">
+                        <img src="~/img/gallery/10 (1).png" alt="Environmental Awareness Day">
+                        <div class="share-menu">
+                            @* <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a> *@
+                        </div>
+                    </div>
+                    <div class="news-content">
+                        <h4>Environmental Awareness Day</h4>
+                        <p>Students engaged in activities promoting sustainability and eco-friendly practices.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@* <!-- service-details2-area-end -->
+<!-- Project Detail -->
+<section class="event-area-content" style="background: #FCFAF8;">
+    <div class="container">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-xl-6 col-lg-6 col-sm-6">
+                <img src="~/img/bg/event-img-01.png" alt="img">
+            </div>
+            <div class="col-xl-6 col-lg-6 col-sm-6">
+                <h3>Instructions:</h3>
+                <p>We have been operating for over a decade, providing top-notch  our clients and building a strong track record in the industry. We have been operating for over a decade, providing top-notch  our clients and building a strong track record in the industry.We have</p>
+                <ul class="list-style-one">
+                    <li>Mistakes To Avoid</li>
+                    <li>Your Startup</li>
+                    <li>Knew About Fonts</li>
+                    <li>Winning Metric for Your Startup</li>
+                    <li>Your Startup</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<!--End Project Detail --> *@
+
+<script>
+    document.querySelectorAll('.share-btn').forEach(btn => {
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        const menu = this.previousElementSibling;
+        menu.classList.toggle('active');
+      });
+    });
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.share-menu').forEach(menu => menu.classList.remove('active'));
+    });
+</script>
+
+<style>
+    .share-menu.active {
+        bottom: 60px;
+        opacity: 1;
+        pointer-events: auto;
+    }
+</style>

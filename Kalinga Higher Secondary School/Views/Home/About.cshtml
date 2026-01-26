@@ -1,0 +1,873 @@
+﻿<!-- Load Poppins font (add to <head> if not there) -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<style>
+     /* ✅ Scoped only to the about page */
+     .about-page-area {
+         background: #ffffff;
+         overflow: hidden;
+     }
+
+     /* Scoped container */
+     .about-container {
+         width: 90%;
+         max-width: 1200px;
+         margin: 0 auto;
+     }
+
+     /* Breadcrumb Section */
+     .about-breadcrumb-area {
+         position: relative;
+         text-align: center;
+     }
+
+         .about-breadcrumb-area h2 {
+             color: #fff;
+             font-size: 42px;
+             font-weight: 700;
+             text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+         }
+
+     /* About Section */
+     .about-content h2 {
+         color: #222;
+         font-size: 32px;
+         font-weight: 700;
+         margin-bottom: 20px;
+     }
+
+     .about-content p {
+         color: #555;
+         font-size: 16px;
+         line-height: 1.7;
+         margin-bottom: 15px;
+     }
+
+     .about-image img {
+         width: 100%;
+         border-radius: 12px;
+         box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+         transition: transform 0.4s ease;
+     }
+
+         .about-image img:hover {
+             transform: scale(1.05);
+         }
+    /* ===============================
+         Testimonial Section - Ultra-Isolated (Zero Impact on Header or Other Elements)
+         ================================= */
+    /* This block is self-contained; no globals, no overrides */
+    .ultra-isolated-testimonial {
+        background-color: #eaf0ff !important; /* Force light blue bg */
+        padding: 22px 0 !important;
+        text-align: center !important;
+        font-family: 'Poppins', sans-serif !important;
+        margin-top: -8px !important; /* Strong push from header; increase if needed (e.g., 100px) */
+        overflow: hidden !important; /* No bleed */
+        position: relative !important; /* Contain any absolute children */
+        z-index: 1 !important; /* Low z to stay behind header if sticky */
+    }
+
+    .ultra-isolated-testimonial-inner {
+        width: 90% !important;
+        max-width: 1200px !important;
+        margin: 0 auto !important;
+        padding: 0 15px !important;
+        box-sizing: border-box !important; /* Prevent padding overflow */
+    }
+
+    /* ===============================
+         Header - Fully Prefixed & Locked
+         ================================= */
+    .ultra-isolated-testimonial-title {
+        margin-bottom: 50px !important;
+    }
+
+        .ultra-isolated-testimonial-title h2 {
+            font-size: 2.5rem !important;
+            font-weight: 700 !important;
+            color: #111 !important;
+            margin: 0 !important;
+        }
+
+            .ultra-isolated-testimonial-title h2 span {
+                color: #007bff !important;
+            }
+
+        .ultra-isolated-testimonial-title p {
+            color: #555 !important;
+            font-size: 1rem !important;
+            margin-top: 10px !important;
+        }
+
+    /* ===============================
+         Grid -> Flex Row for Single Horizontal Row
+         ================================= */
+    .ultra-isolated-testimonial-grid {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important; /* Force single row, no wrapping */
+        gap: 25px !important;
+        justify-content: flex-start !important; /* Align left for scrolling */
+        overflow-x: auto !important; /* Horizontal scroll on small screens if needed */
+        padding-bottom: 10px !important; /* Scrollbar space */
+        align-items: stretch !important; /* Equal height cards */
+        scrollbar-width: none !important; /* Hide scrollbar in Firefox */
+        -ms-overflow-style: none !important; /* Hide in IE/Edge */
+    }
+
+        .ultra-isolated-testimonial-grid::-webkit-scrollbar {
+            display: none !important; /* Hide scrollbar in Chrome/Safari */
+        }
+
+    /* ===============================
+         Card - Isolated Styles, Fixed Width for Row
+         ================================= */
+    .ultra-isolated-testimonial-item {
+        background: #fff7f2 !important;
+        border-radius: 16px !important;
+        padding: 30px !important;
+        position: relative !important;
+        text-align: left !important;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05) !important;
+        transition: all 0.3s ease !important;
+        z-index: 2 !important;
+        flex: 0 0 248px !important; /* Fixed width, no shrink/grow for consistent row */
+        min-width: 248px !important; /* Minimum to prevent squish */
+        height: 100% !important; /* Equalize heights in row */
+        box-sizing: border-box !important;
+    }
+
+        .ultra-isolated-testimonial-item:hover {
+            transform: translateY(-8px) !important;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        .ultra-isolated-testimonial-item p {
+            color: #333 !important;
+            font-size: 1rem !important;
+            line-height: 1.6 !important;
+            margin: 0 0 20px 0 !important;
+        }
+
+    /* ===============================
+         Author Block
+         ================================= */
+    .ultra-isolated-testimonial-author {
+        margin: 0 !important;
+    }
+
+        .ultra-isolated-testimonial-author h4 {
+            font-size: 1.1rem !important;
+            font-weight: 700 !important;
+            color: #000 !important;
+            margin: 0 0 3px 0 !important;
+        }
+
+        .ultra-isolated-testimonial-author p {
+            color: #777 !important;
+            font-size: 0.9rem !important;
+            margin: 0 !important;
+        }
+
+    /* ===============================
+         Quote - Fixed Position
+         ================================= */
+    .ultra-isolated-testimonial-quote {
+        position: absolute !important;
+        top: 20px !important;
+        right: 25px !important;
+        font-size: 2.5rem !important;
+        color: #007bff !important;
+        opacity: 0.2 !important;
+        font-weight: bold !important;
+        z-index: 1 !important; /* Behind text */
+        pointer-events: none !important; /* No interaction issues */
+    }
+
+    /* ===============================
+         Responsive - Single Row Always, with Scroll on Mobile
+         ================================= */
+    @@media (max-width: 992px) {
+        .ultra-isolated-testimonial-grid
+
+    {
+        gap: 20px !important;
+        justify-content: flex-start !important; /* Keep left-aligned for scroll */
+    }
+
+    .ultra-isolated-testimonial-title h2 {
+        font-size: 2rem !important;
+    }
+
+    .ultra-isolated-testimonial {
+        padding: 80px 0 !important;
+        margin-top: 60px !important;
+    }
+
+    .ultra-isolated-testimonial-item {
+        flex: 0 0 220px !important; /* Slightly smaller on tablet */
+        min-width: 220px !important;
+    }
+
+    }
+
+    @@media (max-width: 600px) {
+        .ultra-isolated-testimonial-grid
+
+    {
+        gap: 15px !important;
+    }
+
+    .ultra-isolated-testimonial {
+        padding: 70px 0 !important;
+        margin-top: 50px !important; /* Safe mobile spacing */
+    }
+
+    .ultra-isolated-testimonial-title h2 {
+        font-size: 1.8rem !important;
+    }
+
+    .ultra-isolated-testimonial-item {
+        flex: 0 0 280px !important; /* Wider on mobile for better readability during scroll */
+        min-width: 280px !important;
+        padding: 25px 20px !important;
+    }
+
+    .ultra-isolated-testimonial-inner {
+        padding: 0 10px !important;
+        width: 95% !important; /* Wider on mobile for readability */
+    }
+
+    }
+
+    /* Extra: Ensure no interference with body/header scroll */
+    body:has(.ultra-isolated-testimonial) {
+        overflow-x: hidden !important; /* Prevent horizontal scroll from grid */
+    }
+
+     /* Simplified Mission and Vision Styles */
+     .mission-vision {
+         display: flex;
+         flex-direction: row;
+         justify-content: center;
+         align-items: stretch;
+         gap: 25px;
+         margin-top: 50px;
+         width: 100%;
+         flex-wrap: wrap;
+     }
+
+     .mission, .vision {
+         flex: 1 1 42%;
+         background-color: #e7f9e7; /* light green base */
+         padding: 30px 25px;
+         border-radius: 12px;
+         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+         text-align: center;
+         color: #333;
+         transition: transform 0.3s ease, box-shadow 0.3s ease;
+         min-height: 220px;
+         border: 2px solid #d0e7ff;
+     }
+
+     .vision {
+         background-color: #e7f9e7; /* light green base */
+         border-color: #c9edc9;
+     }
+
+         .mission:hover, .vision:hover {
+             transform: translateY(-4px);
+             box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+         }
+
+     /* Icons */
+     .mission-icon, .vision-icon {
+         font-size: 2.2rem;
+         margin-bottom: 12px;
+         color: #2ecc71;
+     }
+
+     .vision-icon {
+         color: #2ecc71;
+     }
+
+     /* Titles */
+     .mission h3, .vision h3 {
+         font-size: 1.4rem;
+         margin-bottom: 10px;
+         text-transform: uppercase;
+         letter-spacing: 0.5px;
+         font-weight: 600;
+     }
+
+         .mission h3::after, .vision h3::after {
+             content: '';
+             display: block;
+             width: 40px;
+             height: 3px;
+             background-color: #2ecc71;
+             margin: 8px auto 0;
+             border-radius: 2px;
+         }
+
+         .vision h3::after {
+             background-color: #2ecc71;
+         }
+
+     /* Text */
+     .mission p, .vision p {
+         font-size: 1rem;
+         line-height: 1.6;
+         margin: 0;
+     }
+
+     /* Responsive Design */
+     @@media (max-width: 992px) {
+         .mission-vision {
+             flex-direction: column;
+             gap: 20px;
+         }
+
+         .mission, .vision {
+             flex: 1 1 100%;
+             min-height: auto;
+         }
+     }
+
+    .team-thumb::before {
+        border-radius: 1px;
+        background: antiquewhite;
+    }
+
+    .team-info {
+         border-radius: 0 !important; /* Sharp corners - no rounding */
+        background: yellow;
+        box-shadow: 0px 4.8px 24.4px -6px rgba(19, 16, 34, 0.10);
+        margin-bottom: 14px;
+        text-align: center;
+    }
+
+    .breadcrumb-title h2 {
+        color:ghostwhite;
+    }
+
+    .breadcrumb li {
+      font-family: system-ui;
+        
+    }
+
+    .breadcrumb-area {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .breadcrumb-title {
+        font-size: 42px;
+        font-weight: 600;
+    }
+
+    .breadcrumb-subtitle {
+        font-size: 16px;
+    }
+
+    /* Responsive Adjustments */
+    @@(max-width: 992px) {
+        .breadcrumb-title
+
+    {
+        font-size: 34px;
+    }
+
+    .breadcrumb-subtitle {
+        font-size: 15px;
+    }
+
+    .breadcrumb-area {
+        min-height: 220px;
+    }
+
+    }
+
+    @@media (max-width: 768px) {
+        .breadcrumb-title
+
+    {
+        font-size: 28px;
+    }
+
+    .breadcrumb-subtitle {
+        font-size: 14px;
+    }
+
+    .breadcrumb-area {
+        min-height: 200px;
+    }
+
+    }
+
+    @@media (max-width: 576px) {
+        .breadcrumb-title
+
+    {
+        font-size: 24px;
+    }
+
+    .breadcrumb-subtitle {
+        font-size: 13px;
+    }
+
+    .breadcrumb-area {
+        min-height: 180px;
+        padding: 20px;
+    }
+
+    .breadcrumb ol {
+        flex-wrap: wrap;
+        font-size: 13px;
+    }
+
+    }
+    
+</style>
+<!-- breadcrumb-area -->
+<section class="breadcrumb-area d-flex align-items-center justify-content-center"
+         style="
+        position: relative;
+        width: 100%;
+        min-height: 250px;
+        background-image: url(../../img/bg/event.png);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        overflow: hidden;
+    ">
+
+    <!-- Light Black Overlay -->
+    <div style="
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.45);
+        z-index: 1;
+    "></div>
+
+    <!-- Breadcrumb Content -->
+    <div class="container text-center" style="position: relative; z-index: 2; color: ghostwhite;">
+        <h2 class="breadcrumb-title" style="font-size: 42px; margin-bottom: 8px; color: ghostwhite;">About</h2>
+        <p class="breadcrumb-subtitle" style="font-size: 16px; margin-bottom: 15px;">
+            @* Empowering Education, Inspiring Futures *@
+        </p>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center" style="background: transparent; padding: 0; margin: 0;">
+                <li class="breadcrumb-item">
+                    <a href="/Home/index/" style="color: ghostwhite;">Home</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page" style="color: ghostwhite;">About</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+    <!-- Breadcrumb Content -->
+   
+
+<!-- breadcrumb-area-end -->
+<!-- about-area -->
+<section class="about-area about-p pt-50 pb-0 p-relative fix">
+    <div class="container">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <div class="about-content s-about-content pl-15 wow fadeInRight  animated" data-animation="fadeInRight" data-delay=".4s">
+                    <div class="about-title second-title pb-25">
+                        <h5>About</h5>
+                        <h2 style="color:#181615;font-size:20px">
+                            THE BIGGEST ADVENTURE YOU CAN TAKE  IS TO LIVE  THE LIFE  OF  YOUR DREAM
+                        </h2>
+                    </div>
+                    <p class="txt-clr" style="font-size: 1rem; line-height: 25px;">
+                        Education is a very important contributing element  to both  the benevolence and economic development  of the  society  . 
+                        In today’s world no institution of repute and quality can afford to sit on its laurels. Since the inception of Kalinga 
+                        Higher Secondary  School( KHSS), our aim is to provide an academically  exhilarating  environment  allowing  our students
+                        not only  to grow academically  but also  to  make them a responsible  citizen of the society by providing them all round
+                        growth, indentifying their inner talent.  Our concerted efforts under the auspices of  Siksha Trust, KHSS enjoys the distinction 
+                        in the field of  career oriented quality education in the locality and in the state of Odisha as well. In the next five years,
+                        our focus will to be an academic excellence. This will help students  get in to  finest higher education. Initiatives are also
+                        being put in place that allows students that fit in to a rapidly changing world. Our students under this institution have also
+                        fulfilled their social responsibility in participating in philanthropy and social welfare activities.<br>
+                        I have realized that there can’t be a nobler act than to lead an education institution like KHSS. The dedicated faculties, excellent
+                        infrastructure using modern teaching methodology, provide the right ambiance for the students to fulfill their future career prospect.
+                        The faculty members are committed to provide quality education to the students who join KHSS.
+                        I strongly believe  that education  ought to be  ‘good” or ‘moral’ for this reason,  it is important  to groom  the students morally for 
+                        the real life of the present world and imbibe  in them not only  academic brilliance but also  professional ethics.
+                    </p>
+                    
+                    <div class="about-content3 mt-30 mb-30">
+                        @* <div class="row">
+                            <div class="col-md-6">
+                                <ul class="green">
+                                    <li>9 Product Market Fit Mistakes </li>
+                                    <li>100 Product Management tip</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="green">
+                                    <li>How to Get Any Startup Idea </li>
+                                    <li>3 Ways to Improve Your Conver</li>
+                                </ul>
+                            </div>
+                        </div> *@
+                    </div>
+                    <div class="slider-btn mt-20">
+                        @*  <a href="/Home/About/" class="btn ss-btn smoth-scroll mr-15">Read More </a> *@
+                        @* <div class="award-btn"><div class="img"><img src="img/icon/award-btn-icon.png" alt="icon01"></div> 20+ Winning award</div> *@
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <div class="s-about-img p-relative  wow fadeInLeft animated" data-animation="fadeInLeft" data-delay=".4s">
+                    <img src="~/img/features/chairman-sir-photo-scaled.png" alt="img">
+                    @*  <div class="about-text second-about text-left">
+                        <div class="box-text">
+                             <div class="icon"> <img src="~/img/features/hq720 (1).png" alt="img">   </div>
+                            <div class="text">
+                                <span>1.5k+</span>
+                                Awards Winner
+                            </div>
+                        </div>
+                        <p>Lorem Ipsum is simply dummy text of the printing</p>
+                        <div></div>  *@
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+<!-- about-area-end -->
+<!-- Mission & Vision Section -->
+<section class="mission-vision-section pt-0 pb-60">
+    <div class="container">
+        <div class="mission-vision">
+            <div class="mission wow fadeInLeft" data-animation="fadeInLeft" data-delay=".3s">
+                <span class="mission-icon">🎯</span>
+                <h3>Our Mission</h3>
+                <p>
+                    To deliver high-quality education that empowers students with knowledge, skills, and values necessary for personal and professional success. We aim to foster a learning environment that encourages innovation, critical thinking, and ethical responsibility, preparing students to contribute positively to society and the global community.
+                </p>
+            </div>
+            <div class="vision wow fadeInRight" data-animation="fadeInRight" data-delay=".4s">
+                <span class="vision-icon">🔮</span>
+                <h3>Our Vision</h3>
+                <p>
+                    To be a leading educational institution in Odisha, recognized for excellence in academic programs, holistic student development, and community engagement. We envision creating global citizens who are compassionate, competent, and committed to lifelong learning and sustainable progress.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- counter-area -->
+<div class="counter-area pt-80 pb-50" style="background:#e7f9e7;">
+    <div class="container">
+        <div class="row p-relative cont-color justify-content-center">
+
+            <!-- Counter 1 -->
+            <div class="col-xl-2 col-lg-3 col-md-6 col-sm-12">
+                <div class="single-counter wow fadeInUp animated" data-animation="fadeInDown" data-delay=".2s">
+                    <div class="counter p-relative" style="background-image:url(../../img/bg/c-object.png); background-repeat:no-repeat;">
+                        <span class="count">200</span><small>+</small>
+                        <p>Team member</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Counter 2 -->
+            <div class="col-xl-2 col-lg-3 col-md-6 col-sm-12">
+                <div class="single-counter wow fadeInUp animated" data-animation="fadeInDown" data-delay=".3s">
+                    <div class="counter p-relative" style="background-image:url(../../img/bg/c-object.png); background-repeat:no-repeat;">
+                        <span class="count">20</span><small>+</small>
+                        <p>Winning award</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Counter 3 -->
+            <div class="col-xl-2 col-lg-3 col-md-6 col-sm-12">
+                <div class="single-counter wow fadeInUp animated" data-animation="fadeInDown" data-delay=".4s">
+                    <div class="counter p-relative" style="background-image:url(../../img/bg/c-object.png); background-repeat:no-repeat;">
+                        <span class="count">10</span><small>k+</small>
+                        <p>Complete project</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Counter 4 -->
+            <div class="col-xl-2 col-lg-3 col-md-6 col-sm-12">
+                <div class="single-counter wow fadeInUp animated" data-animation="fadeInDown" data-delay=".5s">
+                    <div class="counter p-relative" style="background-image:url(../../img/bg/c-object.png); background-repeat:no-repeat;">
+                        <span class="count">900</span><small>+</small>
+                        <p>Client review</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Counter 5 (New Section Added) -->
+            <div class="col-xl-2 col-lg-3 col-md-6 col-sm-12">
+                <div class="single-counter wow fadeInUp animated" data-animation="fadeInDown" data-delay=".6s">
+                    <div class="counter p-relative" style="background-image:url(../../img/bg/c-object.png); background-repeat:no-repeat;">
+                        <span class="count">50</span><small>+</small>
+                        <p>Global partners</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- counter-area-end -->
+<!-- team-area -->
+<section id="team" class="team-area fix p-relative pt-30 pb-90">
+    <div class="animations-09"><img src="~/img/bg/slider_shape06.png" alt="contact-bg-an-01"></div>
+    <div class="container">
+
+        <div class="row align-items-center">
+            <div class="col-xl-6 col-lg-12 col-md-12">
+                <div class="section-title section-title2 p-relative mb-50 wow fadeInUp  animated" data-animation="fadeInUp" data-delay=".4s">
+                    <h5>Our team member</h5>
+                    <h2>
+                        Navigate Challenges with Consulting Expertise
+                    </h2>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-8"></div>
+        </div>
+        <div class="row team-active">
+            <div class="col-xl-3 col-lg-3">
+                <div class="single-team mb-30">
+                    <div class="team-thumb">
+                        <div class="brd">
+                            <img src="~/img/team/team01.png" alt="img">
+
+                        </div>
+                        <div class="team-info">
+                            <div class="team-social">
+                                @* <a href="#" class="share-alt"><i class="fal fa-share-alt"></i></a> *@
+                                <ul>
+
+                                    @* <li><a href="#"><i class="fa-brands fa-pinterest-p"></i></a></li> *@
+                                    @* <li><a href="https://www.instagram.com/yourusername" target="_blank"><i class="fab fa-instagram"></i></a></li>
+                                    <li><a href="https://twitter.com/yourusername" target="_blank"><i class="fab fa-twitter"></i></a></li>
+                                    <li><a href="https://www.facebook.com/yourusername" target="_blank"><i class="fab fa-facebook-f"></i></a></li> *@
+                                </ul>
+                            </div>
+                            <h4><a href="https://localhost:44392/Home/FacultyDetails">MihirPrasd Rout</a></h4>
+                            <p>Managing Director</p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-3">
+                <div class="single-team mb-30">
+                    <div class="team-thumb">
+                        <div class="brd">
+                            <img src="~/img/team/team02.png" alt="img">
+                        </div>
+                        <div class="team-info">
+                            <div class="team-social">
+                                @* <a href="#" class="share-alt"><i class="fal fa-share-alt"></i></a> *@
+                                <ul>
+
+                                    @* <li><a href="#"><i class="fa-brands fa-pinterest-p"></i></a></li> *@
+                                    @* <li><a href="https://www.instagram.com/yourusername" target="_blank"><i class="fab fa-instagram"></i></a></li>
+                                    <li><a href="https://twitter.com/yourusername" target="_blank"><i class="fab fa-twitter"></i></a></li>
+                                    <li><a href="https://www.facebook.com/yourusername" target="_blank"><i class="fab fa-facebook-f"></i></a></li> *@
+
+                                </ul>
+                            </div>
+                            <h4><a href="https://localhost:44392/Home/FacultyDetails">Pradeep Rout</a></h4>
+                            <p>Managing Director</p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-3">
+                <div class="single-team mb-30">
+                    <div class="team-thumb">
+                        <div class="brd">
+                            <img src="~/img/team/team03.png" alt="img">
+                        </div>
+                        <div class="team-info">
+                            <div class="team-social">
+                                @* <a href="#" class="share-alt"><i class="fal fa-share-alt"></i></a> *@
+                                <ul>
+
+                                    @* <li><a href="#"><i class="fa-brands fa-pinterest-p"></i></a></li> *@
+                                    @* <li><a href="https://www.instagram.com/yourusername" target="_blank"><i class="fab fa-instagram"></i></a></li>
+                                    <li><a href="https://twitter.com/yourusername" target="_blank"><i class="fab fa-twitter"></i></a></li>
+                                    <li><a href="https://www.facebook.com/yourusername" target="_blank"><i class="fab fa-facebook-f"></i></a></li> *@
+                                </ul>
+                            </div>
+                            <h4><a href="https://localhost:44392/Home/FacultyDetails">Prayash Rout</a></h4>
+                            <p>Designer</p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-3">
+                <div class="single-team mb-30" style="background:antiquewhite;">
+                    <div class="team-thumb">
+                        <div class="brd">
+                            <img src="~/img/team/team04.png" alt="img">
+                        </div>
+                        <div class="team-info">
+                            <div class="team-social">
+                                @* <a href="#" class="share-alt"><i class="fal fa-share-alt"></i></a> *@
+                                <ul>
+
+                                    @* <li><a href="#"><i class="fa-brands fa-pinterest-p"></i></a></li> *@
+                                    @* <li><a href="https://www.instagram.com/yourusername" target="_blank"><i class="fab fa-instagram"></i></a></li>
+                                    <li><a href="https://twitter.com/yourusername" target="_blank"><i class="fab fa-twitter"></i></a></li>
+                                    <li><a href="https://www.facebook.com/yourusername" target="_blank"><i class="fab fa-facebook-f"></i></a></li> *@
+                                </ul>
+                            </div>
+                            <h4><a href="https://localhost:44392/Home/FacultyDetails">Surendranath Rout</a></h4>
+                            <p>Designer</p>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<!-- team-area-end -->
+<!-- testimonial-area -->
+<section class="ultra-isolated-testimonial">
+    <div class="ultra-isolated-testimonial-inner">
+        <div class="ultra-isolated-testimonial-title">
+            <h2>What Our Students <span>Say</span></h2>
+            <p>Hear directly from our students about their learning experiences and journeys.</p>
+        </div>
+
+        <div class="ultra-isolated-testimonial-grid">
+            <article class="ultra-isolated-testimonial-item">
+                <p>Learning here has boosted my confidence a lot. I feel more prepared to achieve my goals and perform better in exams.</p>
+                <div class="ultra-isolated-testimonial-author">
+                    <h4>Nikita Dash</h4>
+                    <p>Student</p>
+                </div>
+                <div class="ultra-isolated-testimonial-quote">❝</div>
+            </article>
+
+            <article class="ultra-isolated-testimonial-item">
+                <p>The teachers here explain every concept so clearly that even the toughest subjects feel simple. I feel much more confident in my studies.</p>
+                <div class="ultra-isolated-testimonial-author">
+                    <h4>Nibedita Nayak</h4>
+                    <p>Student</p>
+                </div>
+                <div class="ultra-isolated-testimonial-quote">❝</div>
+            </article>
+
+            <article class="ultra-isolated-testimonial-item">
+                <p>I really appreciate the flexible online learning system. It helps me balance my studies along with other activities without any stress.</p>
+                <div class="ultra-isolated-testimonial-author">
+                    <h4>Richa Dhali</h4>
+                    <p>Student</p>
+                </div>
+                <div class="ultra-isolated-testimonial-quote">❝</div>
+            </article>
+
+            <article class="ultra-isolated-testimonial-item">
+                <p>The study materials are well-prepared and easy to follow. They make revision quick and effective before exams.The study materials</p>
+                <div class="ultra-isolated-testimonial-author">
+                    <h4>Monalisha Dash</h4>
+                    <p>Student</p>
+                </div>
+                <div class="ultra-isolated-testimonial-quote">❝</div>
+            </article>
+        </div>
+    </div>
+</section>
+<!-- testimonial-area-end -->
+@* <!-- frequently-area -->
+<section class="faq-area pt-120 pb-120 p-relative fix">
+    <div class="animations-09"><img src="~/img/bg/slider_shape05.png" alt="contact-bg-an-01"></div>
+    <div class="container">
+        <div class="row">
+
+            <div class="col-xl-6 col-lg-12">
+                <div class="faq-img">
+                    <img src="~/img/bg/faq-img.png" alt="img">
+                </div>
+
+            </div>
+            <div class="col-xl-6 col-lg-12">
+                <div class="section-title section-title2 wow fadeInLeft animated" data-animation="fadeInDown animated" data-delay=".2s">
+                    <h5>FAQ</h5>
+                    <h2>Expand your mind through education growth</h2>
+                </div>
+                <div class="faq-wrap mt-50 pr-30 wow fadeInUp animated" data-animation="fadeInUp" data-delay=".4s">
+                    <div class="accordion" id="accordionExample">
+                        <div class="card">
+                            <div class="card-header" id="headingThree">
+                                <h2 class="mb-0">
+                                    <button class="faq-btn" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#collapseThree">
+                                        1. What are the benefits of education?
+                                    </button>
+                                </h2>
+                            </div>
+                            <div id="collapseThree" class="collapse show"
+                                 data-bs-parent="#accordionExample">
+                                <div class="card-body">
+                                    Dictum ultrices porttitor amet nec sollicitudin mi molestie adipiscing netus. Lorem at ac ut morbi ullamcorper molestie lacu
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header" id="headingOne">
+                                <h2 class="mb-0">
+                                    <button class="faq-btn collapsed" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#collapseOne">
+                                        2. What is the role of education in society?
+                                    </button>
+                                </h2>
+                            </div>
+                            <div id="collapseOne" class="collapse" data-bs-parent="#accordionExample">
+                                <div class="card-body">
+                                    Dictum ultrices porttitor amet nec sollicitudin mi molestie adipiscing netus. Lorem at ac ut morbi ullamcorper molestie lacu
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header" id="headingTwo">
+                                <h2 class="mb-0">
+                                    <button class="faq-btn collapsed" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#collapseTwo">
+                                        3. How does education development?
+                                    </button>
+                                </h2>
+                            </div>
+                            <div id="collapseTwo" class="collapse" data-bs-parent="#accordionExample">
+                                <div class="card-body">
+                                    Dictum ultrices porttitor amet nec sollicitudin mi molestie adipiscing netus. Lorem at ac ut morbi ullamcorper molestie lacu
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- frequently-area-end -->
+ *@

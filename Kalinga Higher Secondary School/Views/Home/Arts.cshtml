@@ -1,0 +1,331 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arts Department</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ===== Global Reset ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f9f9f9;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* ===== Animation ===== */
+        @@keyframes fadeInUp {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .animate {
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        /* ===== Breadcrumb / Banner ===== */
+        .breadcrumb-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+            min-height: 220px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: ghostwhite;
+        }
+
+            .breadcrumb-area::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.4);
+            }
+
+        .breadcrumb-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 100%;
+            padding: 20px;
+        }
+
+            .breadcrumb-content h2 {
+                font-size: 42px;
+                margin-bottom: 6px;
+            }
+
+            .breadcrumb-content p {
+                font-size: 16px;
+                margin-bottom: 15px;
+            }
+
+            .breadcrumb-content .breadcrumb {
+                background: transparent;
+                padding: 0;
+                margin: 0;
+                justify-content: center;
+                display: flex;
+                flex-wrap: wrap;
+                list-style: none;
+            }
+
+            .breadcrumb-content .breadcrumb-item + .breadcrumb-item::before {
+                content: "/";
+                margin: 0 8px;
+                color: ghostwhite;
+            }
+
+            .breadcrumb-content .breadcrumb-item a {
+                color: ghostwhite;
+            }
+
+            .breadcrumb-content .breadcrumb-item.active {
+                color: ghostwhite;
+            }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            background: #f3e8ff;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+            .hero h1 {
+                font-size: 2.5rem;
+                margin-bottom: 20px;
+                color: #8e24aa;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+                max-width: 700px;
+                margin: 0 auto;
+            }
+
+        /* ===== About Section ===== */
+        .about {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            padding: 60px 20px;
+            flex-wrap: wrap;
+        }
+
+            .about img {
+                flex: 1 1 400px;
+                min-width: 300px;
+            }
+
+        .about-content {
+            flex: 2 1 500px;
+        }
+
+            .about-content h2 {
+                color: #8e24aa;
+                margin-bottom: 20px;
+                font-size: 2rem;
+            }
+
+            .about-content p {
+                margin-bottom: 15px;
+                font-size: 1rem;
+            }
+
+        /* ===== Facilities Section ===== */
+        .labs {
+            padding: 60px 20px;
+            background: #fff;
+        }
+
+            .labs h2 {
+                text-align: center;
+                color: #8e24aa;
+                margin-bottom: 50px;
+                font-size: 2rem;
+            }
+
+        .lab-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .lab-card {
+            background: #fafafa;
+            padding: 25px 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+            .lab-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+            }
+
+            .lab-card i {
+                font-size: 2.3rem;
+                color: #8e24aa;
+                margin-bottom: 15px;
+            }
+
+            .lab-card h3 {
+                margin-bottom: 10px;
+                color: #8e24aa;
+            }
+
+            .lab-card p {
+                font-size: 0.95rem;
+            }
+
+        /* ===== Responsive ===== */
+        @@media (max-width: 992px) {
+            .about
+
+        {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .about-content {
+            padding-top: 10px;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+        }
+
+        }
+
+        @@media (max-width: 576px) {
+            .breadcrumb-content h2
+
+        {
+            font-size: 30px;
+        }
+
+        .hero h1 {
+            font-size: 1.8rem;
+        }
+
+        .hero p {
+            font-size: 1rem;
+        }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Breadcrumb Section -->
+    <!-- Banner / Breadcrumb Section -->
+    <section class="breadcrumb-area" style="background-image: url('../../img/gallery/academic-bg.jpg');">
+        <div class="breadcrumb-content">
+            <h2 style="color: ghostwhite; font-family: system-ui;">Arts</h2>
+            @* <p>Where Learning Meets Excellence</p> *@
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="/Home/index/" style="color: ghostwhite; font-family: system-ui;">Home</a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page" style="color: ghostwhite; font-family: system-ui;">
+                        Arts
+                    </li>
+
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero animate">
+        <div class="container">
+            <h1>Welcome to Our Arts Department</h1>
+            <p>Explore literature, history, and culture through a creative academic journey that builds imagination, empathy, and understanding.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about animate">
+        <img src="~/img/gallery/44khss41.png" alt="Arts Department">
+        <div class="about-content">
+            <h2>About Our Department</h2>
+            <p>The Arts Department fosters creativity and critical thinking through a range of humanities and social sciences. We offer programs in History, Political Science, Sociology, English, and Education.</p>
+            <p>Our faculty members guide students to express themselves intellectually and artistically, promoting cultural awareness and leadership.</p>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="labs animate">
+        <h2>Our Facilities & Resources</h2>
+        <div class="lab-cards">
+            <div class="lab-card">
+                <i class="fas fa-book"></i>
+                <h3>Language & Literature Lab</h3>
+                <p>Enhance reading, writing, and communication skills using digital tools and audio-visual learning.</p>
+            </div>
+            <div class="lab-card">
+                <i class="fas fa-landmark"></i>
+                <h3>History & Heritage Center</h3>
+                <p>Study cultural heritage and historical sources through interactive displays and archives.</p>
+            </div>
+            <div class="lab-card">
+                <i class="fas fa-comments"></i>
+                <h3>Social Studies Lab</h3>
+                <p>Analyze society and culture through debates, discussions, and simulation projects.</p>
+            </div>
+            <div class="lab-card">
+                <i class="fas fa-paint-brush"></i>
+                <h3>Art & Creativity Studio</h3>
+                <p>Encourage painting, sketching, drama, and other forms of artistic expression.</p>
+            </div>
+            <div class="lab-card">
+                <i class="fas fa-users"></i>
+                <h3>Education & Psychology Lab</h3>
+                <p>Practical exposure to teaching-learning techniques and human psychology experiments.</p>
+            </div>
+            <div class="lab-card">
+                <i class="fas fa-globe"></i>
+                <h3>Geography & Environment Resource Room</h3>
+                <p>Maps, charts, and models for field studies and environmental awareness programs.</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

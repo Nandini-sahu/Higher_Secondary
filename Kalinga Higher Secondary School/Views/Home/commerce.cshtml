@@ -1,0 +1,409 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commerce Department</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== Global Reset & Base ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f9f9f9;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ===== Breadcrumb / Banner ===== */
+        .breadcrumb-area {
+            display: flex;
+            align-items: center;
+            position: relative;
+            width: 100%;
+            min-height: 180px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: ghostwhite;
+        }
+
+            .breadcrumb-area::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.4);
+                z-index: 1;
+            }
+
+        .breadcrumb-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 100%;
+        }
+
+            .breadcrumb-content h2 {
+                font-size: 42px;
+                margin-bottom: 6px;
+            }
+
+            .breadcrumb-content p {
+                font-size: 16px;
+                margin-bottom: 15px;
+            }
+
+            .breadcrumb-content .breadcrumb {
+                background: transparent;
+                padding: 0;
+                margin: 0;
+                justify-content: center;
+                display: flex;
+                list-style: none;
+            }
+
+        .breadcrumb {
+            --bs-breadcrumb-divider: "";
+        }
+
+        .breadcrumb-content .breadcrumb-item + .breadcrumb-item::before {
+            content: "/";
+            display: inline-block;
+            margin: 0 8px;
+            color: ghostwhite;
+            font-family: system-ui;
+        }
+
+            .breadcrumb-content .breadcrumb-item a {
+                color: ghostwhite;
+            }
+
+            .breadcrumb-content .breadcrumb-item.active {
+                color: ghostwhite;
+            }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            background: #fce8e8;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+            .hero h1 {
+                font-size: 2.5rem;
+                margin-bottom: 20px;
+                color: #d93025;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+        /* ===== About Section ===== */
+        .about {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            padding: 50px 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+            .about img {
+                flex: 1 1 400px;
+            }
+
+        .about-content {
+            flex: 2 1 500px;
+        }
+
+            .about-content h2 {
+                color: #d93025;
+                margin-bottom: 20px;
+                font-size: 2rem;
+            }
+
+            .about-content p {
+                margin-bottom: 15px;
+                font-size: 1rem;
+            }
+
+        /* ===== Labs & Facilities Section ===== */
+        .labs {
+            padding: 50px 20px;
+        }
+
+            .labs h2 {
+                text-align: center;
+                color: #d93025;
+                margin-bottom: 40px;
+                font-size: 2rem;
+            }
+
+        .lab-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .lab-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+            .lab-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            }
+
+            .lab-card i {
+                font-size: 2rem;
+                color: #d93025;
+                margin-bottom: 15px;
+            }
+
+            .lab-card h3 {
+                margin-bottom: 10px;
+                color: #d93025;
+            }
+
+            .lab-card p {
+                font-size: 0.95rem;
+            }
+
+        /* ===== Responsive ===== */
+        @@media (min-width: 1025px) {
+            .lab-cards
+
+        {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        }
+
+        @@media (min-width: 768px) and (max-width: 1024px) {
+            .about
+
+        {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .about img, .about-content {
+            flex: 1 1 100%;
+        }
+
+        .lab-cards {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        }
+
+        @@media (max-width: 767px) {
+            .hero h1
+
+        {
+            font-size: 1.8rem;
+        }
+
+        .hero p {
+            font-size: 1rem;
+        }
+
+        .lab-cards {
+            grid-template-columns: 1fr;
+        }
+
+        .about-content h2 {
+            font-size: 1.8rem;
+        }
+        }
+
+        .breadcrumb-area {
+            position: relative;
+            width: 100%;
+            min-height: 250px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            /* Center content vertically & horizontally */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+            .breadcrumb-area::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0,0,0,0.4); /* dark overlay */
+                z-index: 1;
+            }
+
+        .breadcrumb-content {
+            position: relative;
+            z-index: 2;
+            color: ghostwhite;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+            .breadcrumb-content h2 {
+                font-size: 42px;
+                margin-bottom: 10px;
+            }
+
+            .breadcrumb-content p {
+                font-size: 16px;
+                margin-bottom: 15px;
+                line-height: 1.4;
+            }
+
+        /* Breadcrumb navigation */
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 0;
+            margin: 0;
+            background: transparent;
+        }
+
+            .breadcrumb a {
+                color: ghostwhite;
+                text-decoration: none;
+            }
+
+        /* Responsive Adjustments */
+        @@media (max-width: 1024px) {
+            .breadcrumb-content h2
+
+        {
+            font-size: 32px;
+        }
+
+        .breadcrumb-content p {
+            font-size: 14px;
+        }
+
+        }
+
+        @@media (max-width: 767px) {
+            .breadcrumb-content h2
+
+        {
+            font-size: 24px;
+        }
+
+        .breadcrumb-content p {
+            font-size: 12px;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <!-- Banner / Breadcrumb Section -->
+    <section class="breadcrumb-area" style="background-image: url('../../img/gallery/academic-bg.jpg');">
+        <div class="breadcrumb-content" style="color: ghostwhite; font-family: system-ui; text-align: center;">
+            <h2 style="color: ghostwhite; font-family: system-ui;">Commerce</h2>
+            @* <p style="color: ghostwhite; font-family: system-ui;">Where Learning Meets Excellence</p> *@
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb" style="background: transparent; padding: 0; margin: 0; justify-content: center;">
+                    <li class="breadcrumb-item">
+                        <a href="/Home/index/" style="color: ghostwhite; font-family: system-ui;">Home</a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page" style="color: ghostwhite; font-family: system-ui;">
+                        Commerce
+                    </li>
+                </ol>
+            </nav>
+        </div>
+
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Welcome to Our Commerce Department</h1>
+            <p>Learn about Accounting, Business Studies, Economics, and more through practical and interactive facilities.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <img src="~/img/gallery/44khss41.png" alt="Commerce Lab">
+        <div class="about-content">
+            <h2>About Our Department</h2>
+            <p>The Commerce Department provides students with strong business acumen, accounting knowledge, and analytical skills. We cover subjects like Accounting, Economics, Business Studies, and Entrepreneurship.</p>
+            <p>Our faculty members guide students through real-world case studies, interactive sessions, and practical learning experiences.</p>
+        </div>
+    </section>
+
+    <!-- Labs & Facilities Section -->
+    <section class="labs">
+        <div class="container">
+            <h2>Our Labs & Facilities</h2>
+            <div class="lab-cards">
+                <div class="lab-card">
+                    <i class="fas fa-calculator"></i>
+                    <h3>Accounting Lab</h3>
+                    <p>Practical training in accounting software, ledgers, and financial analysis exercises.</p>
+                </div>
+                <div class="lab-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Business Studies Lab</h3>
+                    <p>Simulations of real business environments and interactive case studies.</p>
+                </div>
+                <div class="lab-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>Economics Lab</h3>
+                    <p>Tools and resources to analyze markets, trends, and economic models.</p>
+                </div>
+                <div class="lab-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Entrepreneurship Lab</h3>
+                    <p>Practical exercises for startups, business planning, and project development.</p>
+                </div>
+                <div class="lab-card">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>Finance Lab</h3>
+                    <p>Interactive tools for stock markets, investment analysis, and financial planning.</p>
+                </div>
+                <div class="lab-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Management Resources</h3>
+                    <p>Case studies, workshops, and resources to develop managerial skills.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

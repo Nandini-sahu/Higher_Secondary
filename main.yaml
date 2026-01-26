@@ -1,0 +1,155 @@
+parameters:
+    - name: deployToDev
+      type: boolean
+      default: true
+    - name: deployToProd
+      type: boolean
+      default: false
+trigger: none
+pool:
+  name: 'Default'  # Ensure your default agent pool is set correctly
+
+# Load Dev Environment Variables
+variables:
+  - group: KHS_Dev  # Load Dev variable group
+  - name: ARTIFACT_PATH
+    value: '$(Build.ArtifactStagingDirectory)/publish'
+
+stages:
+  - stage: PreDeploy
+    displayName: "Prepare IIS for Deployment (Dev)"
+    jobs:
+      - job: PreDeploy
+        steps:
+          - task: PowerShell@2
+            displayName: "Run Pre-Deployment Script"
+            inputs:
+              filePath: "predeploy.ps1"
+              arguments: "-siteName $(AppName) -deployPath $(DEPLOY_PATH)"
+              failOnStderr: true
+  - stage: Build
+    displayName: "Build Solution"
+    jobs:
+      - job: BuildJob
+        steps:
+          - task: UseDotNet@2
+            inputs:
+              packageType: 'sdk'
+              version: '8.0.x'
+
+          - task: PowerShell@2
+            displayName: "Build Solution"
+            inputs:
+              filePath: "build.ps1"
+              arguments: "-solutionFile $(Solution_File_Name) -publishPath $(ARTIFACT_PATH)  -csproj_path $(CSPROJ_Path)"
+              failOnStderr: true
+
+          - task: PublishBuildArtifacts@1
+            inputs:
+              pathToPublish: "$(ARTIFACT_PATH)"
+              artifactName: "drop"
+
+  - stage: Deploy
+    displayName: "Deploy to Dev"
+    dependsOn: Build
+    condition: succeeded()
+    jobs:
+      - job: DeployToIIS
+        steps:
+          - task: DownloadBuildArtifacts@1
+            inputs:
+              buildType: "current"
+              artifactName: "drop"
+              downloadPath: "$(ARTIFACT_PATH)"
+
+          - task: PowerShell@2
+            displayName: "Run Deployment Script"
+            inputs:
+              filePath: "deploy.ps1"
+              arguments: "-siteName $(AppName) -deployPath $(DEPLOY_PATH) -artifactPath $(ARTIFACT_PATH)"
+              failOnStderr: true
+
+  - stage: ProductionDeployment
+    displayName: "Production Deployment"
+    dependsOn: Deploy
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    pool:
+      name: 'Prod'
+
+    # Load Production Environment Variables
+    variables:
+      - group: KHS_Prod
+
+    jobs:
+      - job: Approval
+        displayName: "Manual Approval Required"
+        pool: server  # Runs on Azure DevOps, not an agent
+        steps:
+          - task: ManualValidation@0
+            displayName: "Await Manual Approval"
+            inputs:
+              notifyUsers: "krushna.jena@appman.tech"
+              instructions: "Review and approve the deployment to production."
+              timeoutInMinutes: 1440  # 24-hour timeout
+      - job: PreDeploy
+        dependsOn: Approval
+        condition: succeeded()
+        steps:
+          - task: PowerShell@2
+            displayName: "Run Pre-Deployment Script"
+            inputs:
+              filePath: "predeploy.ps1"
+              arguments: "-siteName $(AppName) -deployPath $(DEPLOY_PATH)"
+              failOnStderr: true
+      - job: BuildJob
+        dependsOn: PreDeploy
+        steps:
+          - task: UseDotNet@2
+            inputs:
+              packageType: 'sdk'
+              version: '8.0.x'
+
+          - task: PowerShell@2
+            displayName: "Build Solution and Plugins"
+            inputs:
+              filePath: "build.ps1"
+              arguments: "-solutionFile $(Solution_File_Name) -publishPath $(ARTIFACT_PATH) -csproj_path $(CSPROJ_Path)"
+              failOnStderr: true
+
+          - task: PublishBuildArtifacts@1
+            inputs:
+              pathToPublish: "$(ARTIFACT_PATH)"
+              artifactName: "drop"
+
+      - job: DeployToIIS
+        dependsOn: BuildJob
+        steps:
+          - task: DownloadBuildArtifacts@1
+            inputs:
+              buildType: "current"
+              artifactName: "drop"
+              downloadPath: "$(ARTIFACT_PATH)"
+
+          - task: PowerShell@2
+            displayName: "Run Deployment Script"
+            inputs:
+              filePath: "deploy.ps1"
+              arguments: "-siteName $(AppName) -deployPath $(DEPLOY_PATH) -artifactPath $(ARTIFACT_PATH)"
+              failOnStderr: true
+
+  - stage: Notification
+    displayName: "Send Notification on Failure"
+    dependsOn:
+      - Build
+      - Deploy
+      - ProductionDeployment
+    condition: failed()
+    jobs:
+      - job: NotifyFailure
+        steps:
+          - task: PowerShell@2
+            displayName: "Send Failure Email"
+            inputs:
+              targetType: inline
+              script: |
+                Send-MailMessage -To '$(EMAIL_RECIPIENTS)' -From 'no-reply@cloudvhotel.com' -Subject "Pipeline Failed" -Body "The pipeline failed at stage $(Agent.JobName). Please check logs." -SmtpServer 'smtp.yourserver.com'

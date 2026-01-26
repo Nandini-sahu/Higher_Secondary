@@ -1,0 +1,237 @@
+﻿<!-- Include Animate.css & WOW.js for scroll animations -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+<style>
+    .breadcrumb-area {
+        background-size: cover;
+        position: relative;
+        min-height: 350px;
+        background-repeat: no-repeat;
+        background-color: #000;
+    }
+
+    .facility-card {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: all 0.4s ease-in-out;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        cursor: pointer;
+        padding-bottom: 10px;
+    }
+
+        .facility-card img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.4s ease;
+            display: block;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .facility-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+            .facility-card:hover img {
+                transform: scale(1.05);
+            }
+
+        .facility-card .desc_wrapper {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .facility-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .facility-card p {
+            font-size: 14px;
+            color: #555;
+        }
+
+    .facility-title {
+        margin-top: 12px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #222;
+    }
+
+    .breadcrumb-title h2 {
+        color: ghostwhite;
+    }
+
+    .breadcrumb-area {
+        min-height:554px;  
+    
+    }
+
+    .facility-card h3 {
+        text-align: center;
+    }
+
+    .breadcrumb-title h2 {
+        font-size: 38px;
+        font-weight: 700;
+    }
+
+    .breadcrumb li {
+        font-family: system-ui;
+    }
+
+    .facility-card h3 {
+        color:blue;
+    }
+    
+</style>
+<!-- breadcrumb-area -->
+<section class="breadcrumb-area d-flex align-items-center justify-content-center"
+         style="
+        position: relative;
+        width: 100%;
+        min-height: 250px;
+        background-image: url(../../img/bg/event.png);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        overflow: hidden;
+    ">
+
+    <!-- Light Black Overlay -->
+    <div style="
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.45);
+        z-index: 1;
+    "></div>
+
+    <!-- Breadcrumb Content -->
+    <div class="container text-center" style="position: relative; z-index: 2; color: ghostwhite;">
+        <h2 class="breadcrumb-title" style="font-size: 42px; margin-bottom: 8px; color: ghostwhite;">Facilities</h2>
+        <p class="breadcrumb-subtitle" style="font-size: 16px; margin-bottom: 15px;">
+            @* Empowering Education, Inspiring Futures *@
+        </p>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center" style="background: transparent; padding: 0; margin: 0;">
+                <li class="breadcrumb-item">
+                    <a href="/Home/index/" style="color: ghostwhite;">Home</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page" style="color: ghostwhite;">Facilities</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+<section id="blog" class="blog-area p-relative fix pt-20 pb-0" style="background: aliceblue;">
+        <div class="container">
+            <div class="row justify-content-center align-items-center">
+                <div class="col-lg-8">
+                    <div class="section-title center-align mb-50 text-center wow fadeInDown animated"
+                         data-animation="fadeInDown" data-delay=".4s">
+                        @*  <h5>Facilities</h5> *@
+                        <h2>Our <span>Facilities</span></h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Facilities Grid -->
+            <div class="row mcb-wrap-inner">
+
+                <!-- Smart Classroom -->
+            <div class="col-lg-4 col-md-6 column_icon_box mb-30 wow fadeInUp" data-wow-delay=".2s">
+                <div class="icon_box facility-card">
+                        <div class="image_wrapper">
+                            <img src="~/img/gallery/44khss41.png" alt="Smart Classroom">
+                        </div>
+                    <h3 class="facility-title">Smart Classroom</h3>
+                    </div>
+                </div>
+
+                <!-- Computer Lab -->
+            <div class="col-lg-4 col-md-6 column_icon_box mb-30wow fadeInUp" data-wow-delay=".4s">
+                <div class="icon_box facility-card">
+                        <div class="image_wrapper">
+                            <img src="~/img/gallery/44khss31.png" alt="Computer Lab">
+                        </div>
+                    <h3 class="facility-title">Computer Lab</h3>
+                    </div>
+                </div>
+
+                <!-- Sports Facility -->
+            <div class="col-lg-4 col-md-6 column_icon_box mb-30 wow fadeInUp" data-wow-delay=".6s">
+                <div class="icon_box facility-card">
+                        <div class="image_wrapper">
+                            <img src="~/img/gallery/Sports1.png" alt="Sports">
+                        </div>
+                    <h3 class="facility-title">Sports Facility</h3>
+                    </div>
+                </div>
+
+                <!-- Summer Camp -->
+            <div class="col-lg-4 col-md-6 column_icon_box mb-30 wow fadeInUp" data-wow-delay=".8s">
+                <div class="icon_box facility-card">
+                        <div class="image_wrapper">
+                            <img src="~/img/gallery/44khss12.png" alt="Summer Camp">
+                        </div>
+                    <h3 class="facility-title">Summer Camp</h3>
+                    </div>
+                </div>
+
+                <!-- Hostel Facility -->
+            <div class="col-lg-4 col-md-6 column_icon_box mb-30 wow fadeInUp" data-wow-delay=".10s">
+                <div class="icon_box facility-card">
+                        <div class="image_wrapper">
+                            <img src="~/img/gallery/Hostel1.png" alt="Hostel Facility">
+                        </div>
+                    <h3 class="facility-title">Hostel Facility</h3>
+                    </div>
+                </div>
+
+                <!-- Transport Facility -->
+            <div class="col-lg-4 col-md-6 column_icon_box mb-30 wow fadeInUp" data-wow-delay=".10s">
+                <div class="icon_box facility-card">
+                        <div class="image_wrapper">
+                            <img src="~/img/gallery/44khss21.png" alt="Transport Facility">
+                        </div>
+                    <h3 class="facility-title">Transport Facility</h3>
+                    </div>
+                </div>
+            <!-- Summer Fest -->
+            <div class="col-lg-4 col-md-6 column_icon_box mb-30 wow fadeInUp" data-wow-delay=".10s">
+                <div class="icon_box facility-card">
+                    <div class="image_wrapper">
+                        <img src="~/img/gallery/25 (2).png" alt="Summer Fest">
+                    </div>
+                    <h3 class="facility-title">Summer Fest</h3>
+                </div>
+            </div>
+            <!-- Canteen Service -->
+            <div class="col-lg-4 col-md-6 column_icon_box mb-30 wow fadeInUp" data-wow-delay=".10s">
+                <div class="icon_box facility-card">
+                    <div class="image_wrapper">
+                        <img src="~/img/gallery/Canteen1 (1).png" alt="Canteen Service">
+                    </div>
+                    <h3 class="facility-title">Canteen Service</h3>
+                </div>
+            </div>
+            <!-- Canteen Service -->
+            <div class="col-lg-4 col-md-6 column_icon_box mb-30 wow fadeInUp" data-wow-delay=".10s">
+                <div class="icon_box facility-card">
+                    <div class="image_wrapper">
+                        <img src="~/img/gallery/25 (2).png" alt="Canteen Service">
+                    </div>
+                    <h3 class="facility-title">Co-curricular</h3>
+                </div>
+            </div>
+        </div>
+            </div>
+       
+    </section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+<script>
+    new WOW().init();
+</script>

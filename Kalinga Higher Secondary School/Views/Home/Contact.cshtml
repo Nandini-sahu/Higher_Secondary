@@ -1,0 +1,222 @@
+﻿<style>
+    .breadcrumb-area {
+        background-size: cover;
+        position: relative;
+        min-height: 350px;
+        background-repeat: no-repeat;
+        background-color: #000;
+    }
+
+    .breadcrumb-title h2 {
+        color: ghostwhite;
+    }
+
+    .breadcrumb-area {
+        min-height:554px;
+    }
+
+    .breadcrumb-title h2 {
+        font-size: 38px;
+        font-weight: 700;
+    }
+
+    .breadcrumb li {
+        font-family: system-ui;
+    }
+
+    .pt-120 {
+        padding-top: 33px;
+    }
+
+    .pt-60 {
+        padding-top: 0px;
+    }
+
+    .btn {
+      margin-bottom: 42px;
+    }
+
+    .contact-bg03 .contact-form .btn {
+        width: 101%;
+    }
+    /* Tablet view */
+    @@media (min-width: 768px) and (max-width: 1024px) {
+        .contact-box
+
+    {
+        padding: 22px;
+    }
+
+    }
+</style> 
+<!-- breadcrumb-area -->
+<section class="breadcrumb-area d-flex p-relative align-items-center justify-content-center"
+         style="
+             background-image: url(../../img/bg/event.png);
+             background-size: cover;           /* Prevent stretching */
+             background-position: center;      /* Center the image */
+             background-repeat: no-repeat;     /* Avoid repetition */
+             position: relative;
+             width: 100%;
+             min-height:250px;                /* Adjust height if needed */
+         ">
+
+    <!-- Light black overlay -->
+    <div style="
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.4);
+        z-index: 1;">
+    </div>
+
+    <!-- Breadcrumb Content -->
+    <div class="container" style="position: relative; z-index: 2; text-align: center;">
+        <div class="breadcrumb-title" style="color: ghostwhite;">
+            <h2 style="font-size: 42px; margin-bottom: 6px;">Contact Us</h2>
+            <p style="font-size: 16px; margin-bottom:9px; color: ghostwhite;">
+                @* We’re Here to Help You Connect and Grow *@
+            </p>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center" style="background: transparent; padding: 0; margin: 0;">
+                    <li class="breadcrumb-item">
+                        <a href="/Home/index/" style="color: ghostwhite;">Home</a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page" style="color: ghostwhite;">Contact Us</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</section>
+
+<!-- breadcrumb-area-end -->
+<!-- contact-area-start -->
+<section class="contact-area pt-120 pb-90 fix">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 col-md-4">
+
+                <div class="contact-box text-center" style="background:#ffedbe;">
+                    <div class="services-icon">
+                        <img src="~/img/bg/contact-icon01.png" alt="image">
+                    </div>
+                    <div class="services-content2">
+                        <h5>Phone Support</h5>
+                        <p><a href="tel:+919090969619">+919090969619</a></p>
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="col-lg-4 col-md-4">
+
+                <div class="contact-box text-center active" style="background:#ffedbe;">
+                    <div class="services-icon">
+                        <img src="~/img/bg/contact-icon02.png" alt="image">
+                    </div>
+                    <div class="services-content2">
+                        <h5>Email Address</h5>
+                        <p><a href="mailto:khssjajpur@gmail.com">info@kalingaHigherSecondary.ac</a></p>
+
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="col-lg-4 col-md-4">
+
+                <div class="contact-box text-center" style="background:#ffedbe;">
+                    <div class="services-icon">
+                        <img src="~/img/bg/contact-icon03.png" alt="image">
+                    </div>
+                    <div class="services-content2" style="color:black;">
+                        <h5>Office Address</h5>
+                        <p>Tarapur, Laxminagar, Jajpur Road</p>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- contact-area-end -->
+<!-- form-area -->
+<section id="contact" class="contact-area contact-bg pt-60 p-relative fix">
+    <div class="container">
+        <div class="row">
+
+            <!-- Contact Form -->
+            <div class="col-lg-6 col-md-12">
+                <div class="contact-bg03">
+                    <form action="mail.php" method="post" class="contact-form">
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6">
+                                <div class="contact-field p-relative c-name mb-20">
+                                    <label>First Name</label>
+                                    <input type="text" id="firstn" name="firstn" placeholder="First Name" required>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="contact-field p-relative c-subject mb-20">
+                                    <label>Email</label>
+                                    <input type="email" id="email" name="email" placeholder="Email" required>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="contact-field p-relative c-subject mb-20">
+                                    <label>Phone No</label>
+                                    <input type="text" id="phone" name="phone" placeholder="Phone No." required>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="contact-field p-relative c-subject mb-20">
+                                    <label>Your Area</label>
+                                    <select name="area" id="area" required>
+                                        <option value="">Select Your District</option>
+                                        <option value="1">Kendrapada</option>
+                                        <option value="2">Bhubaneswar</option>
+                                        <option value="3">Cuttack</option>
+                                        <option value="4">Jagatsinghpur</option>
+                                        <option value="5">Kalahandi</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-12 col-md-12">
+                                <div class="contact-field p-relative c-message mb-20">
+                                    <label>How Can We Help You?</label>
+                                    <textarea name="message" id="message" cols="30" rows="6" placeholder="Write comments"></textarea>
+                                </div>
+                                <div class="slider-btn text-center">
+                                    <button class="btn ss-btn" data-animation="fadeInRight" data-delay=".8s">
+                                        Make A Request <i class="fal fa-long-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Google Map -->
+            <div class="col-lg-6 col-md-12">
+                <div class="contact-map mb-20" style="width:100%; height:100%;">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3742.498408710283!2d85.7930431746949!3d20.279627013087687!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a19a7c52f8bb70d%3A0x9676eeea5473315!2sKalinga%20Higher%20secondary%20school!5e0!3m2!1sen!2sin!4v1760293192817!5m2!1sen!2sin"
+                            width="100%"
+                            height="520"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</section>
+<!-- form-area-end -->
